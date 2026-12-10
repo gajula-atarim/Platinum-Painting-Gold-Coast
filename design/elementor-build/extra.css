@@ -176,3 +176,9 @@
 @media (max-width:1024px){
 .ppx-hdr-bar nav.hfe-dropdown .sub-menu a.hfe-sub-menu-item{padding-left:34px!important;font-size:15px!important;background:#F6F9FD!important}
 }
+
+/* About: keep Brodie's head in frame at every size */
+.elementor-element-7f8b437 img{object-position:50% 22%!important}
+@media (max-width:1024px){.elementor-element-7f8b437 img{height:720px!important;object-position:50% 14%!important}}
+@media (max-width:767px){.elementor-element-7f8b437 img{height:440px!important;object-position:50% 12%!important}}
+@media (max-width:479px){.elementor-element-7f8b437 img{height:380px!important;object-position:50% 14%!important}}
