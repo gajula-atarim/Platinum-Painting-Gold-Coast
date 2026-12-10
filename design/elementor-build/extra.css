@@ -41,3 +41,12 @@
 @media (max-width:767px){
 .elementor-element-c782313>.ppx-card,.elementor-element-8c2f5ed>.ppx-rcard{--width:100%!important}
 }
+/* v3 header clicks + hover states */
+#masthead:has(.ppx-hdr){pointer-events:auto}
+.ppx-btn .elementor-button:hover,.ppx-btn .elementor-button:focus-visible{color:#fff}
+.ppx-btn .elementor-button:hover svg,.ppx-btn .elementor-button:focus-visible svg{fill:currentColor}
+.ppx-btn--white .elementor-button:hover,.ppx-btn--white .elementor-button:focus-visible,.ppx-hdr .ppx-btn .elementor-button:hover,.ppx-hdr .ppx-btn .elementor-button:focus-visible{color:var(--ppx-blue)}
+.ppx-gpill{transition:background .2s,border-color .2s}
+.ppx-gpill .arr{transition:transform .2s}
+.ppx-gpill:hover{background:rgba(10,10,10,.7);border-color:rgba(255,255,255,.5)}
+.ppx-gpill:hover .arr{transform:translateX(3px)}
