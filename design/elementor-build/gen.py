@@ -237,7 +237,7 @@ footer = [con([
                                         ("Robina, Gold Coast QLD", "fas fa-map-marker-alt", "")], "", "traditional")], 12, **wpc(22)),
         col([H("Licensed", "h4"), ICONS([("QBCC 15250110", "fas fa-certificate", ""), ("ABN 85 350 605 698", "fas fa-file-alt", ""),
                                          ("Fully insured", "fas fa-shield-alt", "")], "", "traditional")], 12, **wpc(20)),
-        col([H("Follow", "h4"), ICONS([("Instagram", "fab fa-instagram", "https://www.instagram.com/platinumpaintinggoldcoast/"), ("Facebook", "fab fa-facebook", "#")], "", "traditional")], 12, **wpc(14)),
+        col([H("Follow", "h4"), ICONS([("Instagram", "fab fa-instagram", "https://www.instagram.com/platinumpaintinggoldcoast/"), ("Facebook", "fab fa-facebook", "https://www.facebook.com/platinumpaintersgoldcoast/")], "", "traditional")], 12, **wpc(14)),
     ], 32, flex_justify_content="space-between"),
     row([W("copyright", shortcode="© [hfe_current_year] Platinum Painting Gold Coast")],
         16, flex_justify_content="space-between", flex_align_items="center",
