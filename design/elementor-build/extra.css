@@ -86,3 +86,22 @@
 @keyframes ppx-bmarq{to{transform:translateX(calc(-100% / 3 - 18.667px))}}
 @media (max-width:767px){.elementor-element-b1dd442.ppx-brandrow{flex-wrap:wrap!important;row-gap:14px}.ppx-bmarq{flex:0 0 100%}.ppx-bmarq-track{gap:36px;animation-name:ppx-bmarq-m;animation-duration:28s}.ppx-brandlogo img{height:36px!important;max-width:140px!important}@keyframes ppx-bmarq-m{to{transform:translateX(calc(-100% / 3 - 12px))}}}
 @media (prefers-reduced-motion:reduce){.ppx-bmarq-track{animation:none;flex-wrap:wrap;width:auto;justify-content:center}.ppx-bmarq-track>[aria-hidden]{display:none}.ppx-bmarq{-webkit-mask-image:none;mask-image:none}}
+/* Reviews heading: Google rating badge (HTML widget .ppx-gbadge-w) */
+.ppx-gbadge{display:inline-flex;align-items:center;gap:16px;padding:12px 20px 12px 12px;background:#fff;border:1px solid #E3E8EF;border-radius:999px;box-shadow:0 14px 30px -20px rgba(11,43,85,.35);text-decoration:none;color:#0A0A0A;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.ppx-gbadge:hover,.ppx-gbadge:focus-visible{transform:translateY(-3px);border-color:var(--ppx-blue,#1C5DB0);box-shadow:0 22px 40px -22px rgba(20,71,138,.55)}
+.ppx-gb-pics{display:flex}
+.ppx-gb-pics img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 2px 6px rgba(11,43,85,.15)}
+.ppx-gb-pics img+img{margin-left:-16px}
+.ppx-gb-txt{display:flex;flex-direction:column;gap:2px;line-height:1.2}
+.ppx-gb-top{display:flex;align-items:center;gap:8px;font-size:20px}
+.ppx-gb-top b{font-weight:700}
+.ppx-gb-stars{color:#FBBC04;letter-spacing:1px;font-size:17px}
+.ppx-gb-sub{font-size:14px;color:#5B6573}
+.ppx-gb-sub u{text-decoration-color:rgba(28,93,176,.4);text-underline-offset:3px;color:var(--ppx-blue,#1C5DB0)}
+.elementor-element-3d977f2{position:relative}
+.ppx-gbadge-w{margin-top:20px}
+@media (min-width:1280px){.ppx-gbadge-w{position:absolute!important;right:0;bottom:4px;margin:0;width:auto!important}}
+@media (prefers-reduced-motion:reduce){.ppx-gbadge{transition:none}.ppx-gbadge:hover{transform:none}}
+@media (max-width:767px){.ppx-gbadge{gap:12px;padding:10px 16px 10px 10px}.ppx-gb-pics img{width:40px;height:40px;border-width:2px}.ppx-gb-pics img+img{margin-left:-12px}.ppx-gb-top{font-size:17px;gap:6px}.ppx-gb-stars{font-size:14px}.ppx-gb-sub{font-size:12.5px;white-space:nowrap}}
+/* Google badge: keep it under the heading until there is room beside it */
+@media (min-width:1280px) and (max-width:1359px){.ppx-gbadge-w{position:static!important;margin-top:20px!important}}
