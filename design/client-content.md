@@ -53,7 +53,10 @@ Source hipages (all 5★) unless noted. Use as "Reviews from hipages" or move to
 - Branded van photo (175×175 only — need original): …/uploads/2026/11/unnamed.jpg
 - Finished house exterior (719×480): …/uploads/2021/07/received_3678341482247676.jpeg
 - 2018 media library (~45 images, many filenames say "adelaide"): before/after pairs for rendering, timber decking, commercial, apartment. **CONFIRM these are Brodie's own jobs** (he held an SA licence, so they may be his Adelaide work) before using.
-- hipages gallery: 25 original project photos at mediacache.homeimprovementpages.com.au — not yet downloaded (host blocked by session network).
+- hipages gallery: 25 photos saved in design/client-photos/hipages/ (640×480 phone shots, look several years old, likely Adelaide era). 01 = old logo.
+  Usable before/after pairs: timber door 07→13; rear deck/patio 08/10→11/12; commercial building 02→03 (09 = painter on scaffold);
+  render/stairs 14→16 (15 = in progress); roof restorations 17/25 (before) → 18/19/20; painter on roof 21/22; fence 23→24 (van in 23); finished house 06.
+  Too low-res for hero or full-width use — fine for small gallery tiles / before-after cards. Need recent, high-res photos from Brodie.
 
 ## Reference sites Brodie likes
 - inspiredpaintingdecorating.com.au — photo hero, icon trust strip (Licensed & Insured, Dulux Accredited, Satisfaction Guarantee…), service image tiles, project carousel, stats band (projects / years / Google reviews), Google review cards, awards, team photo, Instagram feed, long suburb list, footer Google map.
