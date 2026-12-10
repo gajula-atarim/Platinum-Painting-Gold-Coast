@@ -107,3 +107,17 @@
 @media (min-width:1280px) and (max-width:1359px){.ppx-gbadge-w{position:static!important;margin-top:20px!important}}
 /* Google badge: compact version beside the heading on laptop widths */
 @media (min-width:1180px) and (max-width:1359px){.ppx-gbadge-w{position:absolute!important;right:0;bottom:6px;margin:0!important;width:auto!important}.ppx-gbadge{gap:10px;padding:8px 18px 8px 8px}.ppx-gb-pics img{width:40px;height:40px;border-width:2px}.ppx-gb-pics img+img{margin-left:-12px}.ppx-gb-top{font-size:17px;gap:6px}.ppx-gb-stars{font-size:14px}.ppx-gb-sub{font-size:13px}.ppx-gb-more{display:none}}
+
+/* Reviews section: navy + project photo background (option 1) */
+.elementor-element-52dcbf8{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(90deg,rgba(6,22,46,.93) 0%,rgba(9,36,72,.72) 42%,rgba(11,43,85,.38) 100%),linear-gradient(180deg,rgba(6,22,46,.25) 0%,rgba(6,22,46,0) 35%,rgba(6,22,46,.55) 80%,rgba(6,22,46,.9) 100%),url(/wp-content/uploads/2026/12/ppx-svc-residential.jpg) center 62%/cover no-repeat!important}
+.elementor-element-52dcbf8::before{content:""!important;position:absolute;inset:0!important;z-index:-1;background:radial-gradient(620px 380px at 88% 0%,rgba(59,130,246,.25),transparent 70%),radial-gradient(520px 340px at 6% 95%,rgba(251,188,4,.22),transparent 70%)!important;opacity:1!important;pointer-events:none;}
+.elementor-element-52dcbf8::after{content:"\201C"!important;position:absolute;z-index:-1;inset:112px auto auto -12px!important;width:auto!important;height:auto!important;background:none!important;font-family:Fraunces,Georgia,serif;font-size:400px;line-height:.8;opacity:1!important;pointer-events:none;color:transparent;-webkit-text-stroke:2px rgba(251,188,4,.45)}
+.elementor-element-52dcbf8 > .e-con-inner::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1.5px);background-size:24px 24px;-webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 60%);mask-image:linear-gradient(180deg,#000 0%,transparent 60%);pointer-events:none}
+.elementor-element-52dcbf8 > .e-con-inner{position:relative}
+.elementor-element-52dcbf8 .elementor-element-3d977f2 .elementor-heading-title,.elementor-element-52dcbf8 .elementor-element-3d977f2 .elementor-heading-title *{color:#fff!important}
+.elementor-element-52dcbf8 .elementor-element-37f27bb{background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px)}
+.elementor-element-52dcbf8 .ppx-gbadge{box-shadow:0 24px 50px -20px rgba(0,0,0,.7)}
+@media (max-width:767px){.elementor-element-52dcbf8::after{font-size:260px;inset:40px auto auto -2px!important}}
+
+/* Reviews quote mark: wide screens only (overlaps heading below 1360px) */
+@media (max-width:1359px){.elementor-element-52dcbf8::after{display:none!important}}
