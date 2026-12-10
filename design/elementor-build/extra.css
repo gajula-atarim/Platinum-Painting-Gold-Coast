@@ -63,3 +63,26 @@
 .ppx-rcard:hover .elementor-testimonial-content,.ppx-rcard:hover .elementor-testimonial-name,.ppx-rcard:hover .elementor-star-rating i:before{color:#fff}
 .ppx-rcard:hover .elementor-testimonial-job,.ppx-rcard:hover .ppx-sign-sub,.ppx-rcard:hover .ppx-sign-sub p{color:rgba(255,255,255,.78)}
 @media (prefers-reduced-motion:reduce){.ppx-rcard,.ppx-rcard:hover{transition:none;transform:none}}
+/* Review cards: two auto-scrolling rows (JS in HTML widget builds .ppx-marq tracks) */
+.elementor-element-8c2f5ed.ppx-marq{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;gap:20px;overflow:hidden;min-width:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.ppx-marq-track{display:flex;gap:20px;width:max-content;padding:6px 0;animation:ppx-marq var(--ppx-marq-dur,45s) linear infinite}
+.ppx-marq-track--rev{animation-direction:reverse}
+.ppx-marq-track:hover,.ppx-marq-track:focus-within{animation-play-state:paused}
+.ppx-marq .ppx-rcard{--width:340px!important;width:340px!important;max-width:none!important;flex:0 0 340px!important}
+@keyframes ppx-marq{to{transform:translateX(calc(-50% - 10px))}}
+@media (max-width:767px){.ppx-marq .ppx-rcard{--width:min(300px,78vw)!important;width:min(300px,78vw)!important;flex-basis:min(300px,78vw)!important}}
+@media (prefers-reduced-motion:reduce){.ppx-marq-track{animation:none}.elementor-element-8c2f5ed.ppx-marq{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+.ppx-js{display:none!important}
+/* Brand logos: auto-scrolling strip beside the 'Specified with' label (JS builds .ppx-bmarq) */
+.ppx-brandlogo img{height:46px!important;width:auto!important;max-width:180px!important;object-fit:contain;display:block}
+.elementor-element-b1dd442.ppx-brandrow{flex-wrap:nowrap!important;align-items:center}
+.ppx-brandrow>.elementor-widget-heading{flex:0 0 auto}
+.ppx-bmarq{flex:1 1 0;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.ppx-bmarq-track{display:flex;align-items:center;gap:56px;width:max-content;padding:8px 0;animation:ppx-bmarq 36s linear infinite}
+.ppx-bmarq-track>.elementor-widget{flex:0 0 auto;margin:0!important;--container-widget-width:auto}
+.ppx-bmarq-track:hover{animation-play-state:paused}
+.ppx-bmarq-track .ppx-brandlogo img{transition:transform .25s ease}
+.ppx-bmarq-track .ppx-brandlogo:hover img{transform:scale(1.06)}
+@keyframes ppx-bmarq{to{transform:translateX(calc(-100% / 3 - 18.667px))}}
+@media (max-width:767px){.elementor-element-b1dd442.ppx-brandrow{flex-wrap:wrap!important;row-gap:14px}.ppx-bmarq{flex:0 0 100%}.ppx-bmarq-track{gap:36px;animation-name:ppx-bmarq-m;animation-duration:28s}.ppx-brandlogo img{height:36px!important;max-width:140px!important}@keyframes ppx-bmarq-m{to{transform:translateX(calc(-100% / 3 - 12px))}}}
+@media (prefers-reduced-motion:reduce){.ppx-bmarq-track{animation:none;flex-wrap:wrap;width:auto;justify-content:center}.ppx-bmarq-track>[aria-hidden]{display:none}.ppx-bmarq{-webkit-mask-image:none;mask-image:none}}
