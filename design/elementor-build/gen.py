@@ -132,7 +132,7 @@ def card(k, icon, title, desc):
     return col([W("image", image=img(k), image_size="large", _css_classes="ppx-card-img"),
                 W("icon", selected_icon={"value": icon, "library": "fa-solid"}, align="left", _css_classes="ppx-card-ico"),
                 col([H(title, "h3"), T(f"<p>{desc}</p>"), B("Get a quote →", "#quote", "ppx-link")], 10, padding=px(12, 24, 28, 24))],
-               0, css_classes="ppx-card", **wpc(31.8))
+               0, css_classes="ppx-card", **wpc(31.8), width_tablet=sz(47.5, "%"))
 services = sec([
     row([col([H("Services", "p", "ppx-eyebrow"), H("Everything your property <em>needs.</em>", "h2", "ppx-h2")], 12, width=sz(55, "%"), width_mobile=sz(100, "%")),
          ICONS([("5-year warranty", "fas fa-shield-alt", ""), ("Quotes in 24 hours", "fas fa-clock", ""), ("Spray equipped", "fas fa-spray-can", "")], "ppx-chip")],
