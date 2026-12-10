@@ -66,11 +66,11 @@ hero = sec([
             H('Painted <em>properly.</em><br>Built to last the coast.', "h1", "ppx-h1"),
             T('<p>Family-run house painters for exteriors, interiors, render and roofs. Every surface prepared by hand, finished in premium Dulux systems and backed by a 5-year warranty.</p>', "ppx-lead"),
             row([B("Book a free on-site quote", "#quote"), B("See finished jobs →", "#work", "ppx-btn ppx-btn--ghost")], 12),
-            ICONS([("QBCC 15250110", "fas fa-check", ""), ("Dulux Accredited *", "fas fa-check", ""),
+            ICONS([("QBCC 15250110", "fas fa-check", ""), ("Dulux Accredited", "fas fa-check", ""),
                    ("5-year warranty", "fas fa-check", ""), ("Fully insured", "fas fa-check", "")], "ppx-ticks"),
         ], 24, **wpc(68)),
         col([
-            W("html", html=f'<a class="ppx-gpill" href="#reviews" aria-label="5.0 star Google rating from 30+ local homeowners. Read reviews"><span class="g">{G_SVG}</span><span class="t"><span><b>5.0</b> <span class="s">★★★★★</span></span><small>30+ Google reviews <span class="ppx-amber">*</span></small></span><span class="bar"></span><span class="arr" aria-hidden="true">→</span></a>'),
+            W("html", html=f'<a class="ppx-gpill" href="#reviews" aria-label="5.0 star Google rating from 30+ local homeowners. Read reviews"><span class="g">{G_SVG}</span><span class="t"><span><b>5.0</b> <span class="s">★★★★★</span></span><small>30+ Google reviews</small></span><span class="bar"></span><span class="arr" aria-hidden="true">→</span></a>'),
             W("html", html='<span class="ppx-drone">Drone footage · our Gold Coast projects</span>', hide_mobile="hidden-mobile"),
         ], 14, **wpc(28), flex_align_items="flex-end", flex_align_items_mobile="flex-start"),
     ], 40, flex_align_items="flex-end", flex_justify_content="space-between"),
@@ -85,7 +85,7 @@ hero = sec([
 def stat(n, suf, title, sep="yes"):
     return con([W("counter", starting_number=0, ending_number=n, suffix=suf, title=title, thousand_separator=sep,
                   thousand_separator_char=",", duration=1600)], css_classes="ppx-stat", padding=px(4, 28), padding_mobile=px(16, 14), **wpc(25, 50))
-stats = sec([con([stat(15, "+", "years on the tools"), stat(1500, "+", "homes completed *"),
+stats = sec([con([stat(15, "+", "years on the tools"), stat(1500, "+", "homes completed"),
                   stat(3, "", "generations of painters"), stat(5, "-yr", "warranty on every job")],
                  css_classes="ppx-stats", flex_direction="row", flex_wrap="wrap", flex_gap=gap(0), padding=px(24, 0), padding_mobile=px(0))],
             "", None, pad=(0, 40, 0, 40), padm=(0, 16, 8, 16), margin={"unit": "px", "top": "-56", "right": "0", "bottom": "0", "left": "0", "isLinked": False},
@@ -156,7 +156,7 @@ reviews = sec([
     col([H("Reviews", "p", "ppx-eyebrow"), H("Gold Coast homeowners <em>say it best.</em>", "h2", "ppx-h2")], 12, margin=px(0, 0, 40, 0)),
     row([
         col([H("5.0", "p", "ppx-score"), W("star-rating", rating=5, _css_classes="ppx-stars"),
-             T('<p>Average rating · hipages &amp; Google <span class="ppx-amber">*</span></p>', "ppx-lead"),
+             T('<p>Average rating · hipages &amp; Google</p>', "ppx-lead"),
              H("“After being let down by multiple painters, I came across Platinum Painting. I won't use anyone else.”", "p", "ppx-quote"),
              T("<p><strong>Adam Shaw</strong><br>Building inspector &amp; franchise director</p>", "ppx-lead")],
             16, css_classes="ppx-feature ppx-dark", padding=px(36), flex_justify_content="flex-end", **wpc(33),
@@ -169,13 +169,12 @@ reviews = sec([
              rcard("House painting", "From start to finish they did everything they promised. A friendly, committed and confident contractor. Thanks Brodie.", "Alicia King", "hipages")],
             20, flex_justify_content="space-between", **wpc(64.5)),
     ], 24, flex_justify_content="space-between"),
-    row([T('<p>Loved by Gold Coast homeowners · <strong>30+ five-star reviews</strong> <span class="ppx-amber">*</span></p>', "ppx-lead"),
+    row([T('<p>Loved by Gold Coast homeowners · <strong>30+ five-star reviews</strong></p>', "ppx-lead"),
          B("Read all reviews on Google →", "#", "ppx-btn ppx-btn--white")],
         16, css_classes="ppx-rbar ppx-dark", padding=px(16, 24), flex_justify_content="space-between", flex_align_items="center", margin=px(24, 0, 0, 0)),
 ], "", "reviews", background_background="classic", background_color="#FFFFFF")
 
-brands = sec([row([H("Specified with", "p", "ppx-eyebrow")] + [H(b, "p", "ppx-brands") for b in ["Dulux", "Cabot's", "Intergrain", "Sikkens", "Acratex", "Berger"]]
-                  + [T('<p class="ppx-amber" style="font-size:12px">Official logos to supply</p>', "")], 36, flex_align_items="center")],
+brands = sec([row([H("Specified with", "p", "ppx-eyebrow")] + [H(b, "p", "ppx-brands") for b in ["Dulux", "Cabot's", "Intergrain", "Sikkens", "Acratex", "Berger"]], 36, flex_align_items="center")],
              "", None, pad=(56, 40, 56, 40), padm=(28, 16, 28, 16), border_border="solid",
              border_width={"unit": "px", "top": "0", "right": "0", "bottom": "1", "left": "0", "isLinked": False}, border_color="#C9CCD1")
 
@@ -199,7 +198,6 @@ quote = sec([
                _css_classes="ppx-call")], 24, **wpc(44)),
         W("shortcode", shortcode='[contact-form-7 id="43" title="Homepage Quote Form"]', _css_classes="ppx-cf7", **wpc(50)),
     ], 48, css_classes="ppx-quote-card ppx-dark", padding=px(64), padding_mobile=px(32, 20), flex_justify_content="space-between"),
-    T('<p class="ppx-amber" style="font-size:12px;margin-top:20px">* Figures and accreditation to be confirmed by Brodie before launch.</p>', ""),
 ], "", "quote", pad=(40, 40, 120, 40), padm=(8, 12, 48, 12))
 
 page = [hero, stats, about, work, services, reviews, brands, areas, quote]
@@ -241,8 +239,7 @@ footer = [con([
                                          ("Fully insured", "fas fa-shield-alt", "")], "", "traditional")], 12, **wpc(20)),
         col([H("Follow", "h4"), ICONS([("Instagram", "fab fa-instagram", "https://www.instagram.com/platinumpaintinggoldcoast/"), ("Facebook", "fab fa-facebook", "#")], "", "traditional")], 12, **wpc(14)),
     ], 32, flex_justify_content="space-between"),
-    row([W("copyright", shortcode="© [hfe_current_year] Platinum Painting Gold Coast"),
-         T('<p class="ppx-amber" style="font-size:12px">* Figures and accreditation to be confirmed by Brodie before launch.</p>', "")],
+    row([W("copyright", shortcode="© [hfe_current_year] Platinum Painting Gold Coast")],
         16, flex_justify_content="space-between", flex_align_items="center",
         border_border="solid", border_width={"unit": "px", "top": "1", "right": "0", "bottom": "0", "left": "0", "isLinked": False},
         border_color="#E3E8EF", padding=px(20, 0, 0, 0), margin=px(40, 0, 0, 0)),
