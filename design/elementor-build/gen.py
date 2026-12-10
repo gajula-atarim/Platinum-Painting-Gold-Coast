@@ -220,7 +220,7 @@ header = [con([
         W("navigation-menu", menu="primary-menu", layout="horizontal", navmenu_align="center", dropdown="tablet",
           resp_align="left", full_width_dropdown="yes", pointer="none", color_menu_item="#FFFFFF", color_menu_item_hover="#FFFFFF",
           _flex_size="grow"),
-        con([B("0402 744 737", "tel:0402744737", "ppx-btn", "fas fa-phone", hide_mobile="hidden-mobile"),
+        con([B("0402 744 737", "tel:0402744737", "ppx-btn", "fas fa-phone", hide_mobile="hidden-mobile", button_text_color="#1C5DB0", hover_color="#1C5DB0"),
              B("Get a Quote", "/#quote")], flex_direction="row", flex_gap=gap(10), width=sz(330), width_mobile=sz(130)),
     ], content_width="boxed", boxed_width=sz(1280), flex_direction="row", flex_align_items="center", flex_gap=gap(24),
         flex_wrap="nowrap", padding=px(16, 40), padding_mobile=px(12, 16), css_classes="ppx-hdr-bar"),
