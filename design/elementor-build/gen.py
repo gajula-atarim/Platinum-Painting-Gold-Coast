@@ -114,7 +114,7 @@ def tile(k, cap, alt):
              **wpc(23.5, 100))
 work = sec([
     row([col([H("Our work", "p", "ppx-eyebrow"), H("Before. <em>After.</em>", "h2", "ppx-h2")], 12, width=sz(60, "%"), width_mobile=sz(100, "%")),
-         T("<p>Every photo is a real Platinum Painting job, no stock images.</p>", "ppx-lead", width=sz(36, "%"))],
+         T("<p>Every photo is a real Platinum Painting job, no stock images.</p>", "ppx-lead", width=sz(36, "%"), width_mobile=sz(100, "%"))],
         24, flex_align_items="flex-end", flex_justify_content="space-between"),
     W("html", html=ba("roof1_before", "roof1_after", "Terracotta tile roof before restoration", "Same roof after charcoal re-coat"), _margin=px(40, 0, 0, 0)),
     row([H("Terracotta to charcoal, tile roof re-coat", "h3", "", title_color="#FFFFFF"),
@@ -161,7 +161,7 @@ reviews = sec([
              T("<p><strong>Adam Shaw</strong><br>Building inspector &amp; franchise director</p>", "ppx-lead")],
             16, css_classes="ppx-feature ppx-dark", padding=px(36), flex_justify_content="flex-end", **wpc(33),
             background_background="classic", background_image=img("canal"), background_size="cover", background_position="center center",
-            background_overlay_background="gradient", background_overlay_color="rgba(28,93,176,0.55)", background_overlay_color_b="#1C5DB0",
+            background_overlay_background="gradient", background_overlay_opacity=sz(1), background_overlay_color="rgba(20,71,138,0.30)", background_overlay_color_b="rgba(20,71,138,0.96)", background_overlay_color_b_stop=sz(55, "%"),
             background_overlay_gradient_angle=sz(180, "deg")),
         row([rcard("Render &amp; roof", "Brodie is amazing!! We are thrilled with the transformation of our home. Totally professional and nothing was too much trouble. Brodie rendered our home and now coming back to refresh the roof!! 10 out of 10.", "Michelle Robinson", "Website review"),
              rcard("Exterior repaint", "Quote was given promptly and broken down into easy to understand sections so I knew exactly what I was getting for my money. No mess, no hassle.", "Cindy Cousins", "hipages"),
@@ -226,7 +226,7 @@ header = [con([
              B("Get a Quote", "/#quote")], flex_direction="row", flex_gap=gap(10), width=sz(330), width_mobile=sz(130)),
     ], content_width="boxed", boxed_width=sz(1280), flex_direction="row", flex_align_items="center", flex_gap=gap(24),
         flex_wrap="nowrap", padding=px(16, 40), padding_mobile=px(12, 16), css_classes="ppx-hdr-bar"),
-], inner=False, flex_direction="column", flex_gap=gap(0), css_classes="ppx-hdr")]
+], inner=False, flex_direction="column", flex_gap=gap(0), padding=px(0, 0, 0, 0), css_classes="ppx-hdr")]
 header[0]["isInner"] = False
 
 # ---------------- FOOTER ----------------

@@ -11,3 +11,15 @@
 @media (max-width:767px){.ppx-hdr-bar{--gap:10px;--row-gap:10px;--column-gap:10px}.ppx-hdr-bar .elementor-widget-navigation-menu .hfe-nav-menu__toggle{margin-left:auto}}
 .elementor-widget:has(>.ppx-ba){flex-shrink:0!important;width:100%}
 .ppx-hdr-bar .elementor-widget-navigation-menu{flex:1 1 0!important;width:auto!important;min-width:0!important}
+/* v3 layout polish */
+.ppx-stat .elementor-counter-title{max-width:170px;text-wrap:balance}
+.ppx-call .elementor-icon-box-wrapper{display:flex;align-items:center;gap:16px;text-align:left}
+.ppx-call .elementor-icon-box-content{display:flex;flex-direction:column}
+.ppx-call .elementor-icon-box-icon{margin:0!important}
+@media (max-width:767px){
+.ppx-feat .elementor-icon-box-wrapper,.ppx-call .elementor-icon-box-wrapper{flex-direction:row!important;text-align:left!important;align-items:flex-start}
+.ppx-feat .elementor-icon-box-icon,.ppx-call .elementor-icon-box-icon{margin:0!important;flex:none}
+.ppx-call .elementor-icon-box-wrapper{align-items:center}
+.ppx-call .elementor-icon-box-title,.ppx-call .elementor-icon-box-title a{font-size:26px}
+.ppx-portrait img{object-position:50% 18%}
+}
