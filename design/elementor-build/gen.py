@@ -193,7 +193,7 @@ quote = sec([
     row([
         col([H("Let's talk about <em>your place.</em>", "h2", "ppx-h2"),
              T("<p>Tell us about the job and we'll book a time to look in person. Your written, itemised quote arrives within 24 hours.</p>", "ppx-lead"),
-             W("icon-box", selected_icon={"value": "fas fa-phone", "library": "fa-solid"}, title_text="0402 744 737",
+             W("icon-box", selected_icon={"value": "fas fa-phone-alt", "library": "fa-solid"}, title_text="0402 744 737",
                description_text="Or call Brodie", position="left", link={"url": "tel:0402744737", "is_external": "", "nofollow": ""},
                _css_classes="ppx-call")], 24, **wpc(44)),
         W("shortcode", shortcode='[contact-form-7 id="43" title="Homepage Quote Form"]', _css_classes="ppx-cf7", **wpc(50)),
@@ -220,7 +220,7 @@ header = [con([
         W("navigation-menu", menu="primary-menu", layout="horizontal", navmenu_align="center", dropdown="tablet",
           resp_align="left", full_width_dropdown="yes", pointer="none", color_menu_item="#FFFFFF", color_menu_item_hover="#FFFFFF",
           _flex_size="grow"),
-        con([B("0402 744 737", "tel:0402744737", "ppx-btn", "fas fa-phone", hide_mobile="hidden-mobile", button_text_color="#1C5DB0", hover_color="#1C5DB0"),
+        con([B("0402 744 737", "tel:0402744737", "ppx-btn", "fas fa-phone-alt", hide_mobile="hidden-mobile", button_text_color="#1C5DB0", hover_color="#1C5DB0"),
              B("Get a Quote", "/#quote")], flex_direction="row", flex_gap=gap(10), width=sz(330), width_mobile=sz(130)),
     ], content_width="boxed", boxed_width=sz(1280), flex_direction="row", flex_align_items="center", flex_gap=gap(24),
         flex_wrap="nowrap", padding=px(16, 40), padding_mobile=px(12, 16), css_classes="ppx-hdr-bar"),
@@ -232,7 +232,7 @@ footer = [con([
     row([
         col([W("site-logo", site_logo_fallback="yes", custom_image=img("logo_color"), site_logo_size_size="medium", align="left", link_to="default", width=sz(200)),
              T("<p>Family owned painters for the Gold Coast and Northern NSW.</p>", "")], 12, **wpc(30)),
-        col([H("Contact", "h4"), ICONS([("0402 744 737", "fas fa-phone", "tel:0402744737"),
+        col([H("Contact", "h4"), ICONS([("0402 744 737", "fas fa-phone-alt", "tel:0402744737"),
                                         ("platinumpainting@outlook.com", "fas fa-envelope", "mailto:platinumpainting@outlook.com"),
                                         ("Robina, Gold Coast QLD", "fas fa-map-marker-alt", "")], "", "traditional")], 12, **wpc(22)),
         col([H("Licensed", "h4"), ICONS([("QBCC 15250110", "fas fa-certificate", ""), ("ABN 85 350 605 698", "fas fa-file-alt", ""),
