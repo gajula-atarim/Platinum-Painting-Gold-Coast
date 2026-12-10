@@ -215,8 +215,8 @@ header = [con([
         flex_align_items="center", padding=px(9, 40), background_background="classic", background_color="#0A0A0A",
         hide_tablet="hidden-tablet", hide_mobile="hidden-mobile"),
     con([
-        con([W("image", image=img("logo_white"), image_size="full", link_to="custom",
-               link={"url": "/", "is_external": "", "nofollow": ""}, _css_classes="ppx-logo"),
+        con([W("site-logo", site_logo_fallback="yes", custom_image=img("logo_white"), site_logo_size_size="full",
+               align="left", link_to="default", _css_classes="ppx-logo"),
              W("html", html=van, _css_classes="ppx-vanw")], css_classes="ppx-logowrap", width=sz(170), width_mobile=sz(130),
             ),
         W("navigation-menu", menu="primary-menu", layout="horizontal", navmenu_align="center", dropdown="tablet",
@@ -232,7 +232,7 @@ header[0]["isInner"] = False
 # ---------------- FOOTER ----------------
 footer = [con([
     row([
-        col([W("image", image=img("logo_color"), image_size="medium", align="left", width=sz(200)),
+        col([W("site-logo", site_logo_fallback="yes", custom_image=img("logo_color"), site_logo_size_size="medium", align="left", link_to="default", width=sz(200)),
              T("<p>Family owned painters for the Gold Coast and Northern NSW.</p>", "")], 12, **wpc(30)),
         col([H("Contact", "h4"), ICONS([("0402 744 737", "fas fa-phone", "tel:0402744737"),
                                         ("platinumpainting@outlook.com", "fas fa-envelope", "mailto:platinumpainting@outlook.com"),
