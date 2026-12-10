@@ -164,3 +164,15 @@
 .ppx-hdr-bar>.e-con-inner,.ppx-hdr-bar{gap:8px!important;--gap:8px!important;--column-gap:8px!important}
 .ppx-hdr-bar .elementor-element-c0df7df .elementor-button{padding:10px 12px!important;font-size:13px!important}
 }
+
+/* Header Services submenu: readable dark text on white */
+.ppx-hdr-bar .hfe-nav-menu .sub-menu a.hfe-sub-menu-item{color:#0F2A4A!important;background:#fff!important}
+.ppx-hdr-bar .hfe-nav-menu .sub-menu a.hfe-sub-menu-item:hover,.ppx-hdr-bar .hfe-nav-menu .sub-menu a.hfe-sub-menu-item:focus{color:#1C5DB0!important;background:#EEF4FC!important}
+@media (min-width:1025px){
+.ppx-hdr-bar .hfe-nav-menu .sub-menu{min-width:270px!important;width:auto!important;padding:8px 0!important;border:0!important;border-radius:14px!important;overflow:hidden;box-shadow:0 18px 44px rgba(10,30,70,.22)!important}
+.ppx-hdr-bar .hfe-nav-menu .sub-menu li.menu-item{border:0!important}
+.ppx-hdr-bar .hfe-nav-menu .sub-menu a.hfe-sub-menu-item{padding:10px 22px!important;font-size:15px!important;line-height:1.35!important;white-space:nowrap}
+}
+@media (max-width:1024px){
+.ppx-hdr-bar nav.hfe-dropdown .sub-menu a.hfe-sub-menu-item{padding-left:34px!important;font-size:15px!important;background:#F6F9FD!important}
+}
