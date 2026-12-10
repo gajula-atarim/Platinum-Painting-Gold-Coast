@@ -25,7 +25,12 @@ def sec(children, cls="", eid=None, pad=(120, 40, 120, 40), padm=(56, 16, 56, 16
     st.update(s)
     return {"id": uid(), "elType": "container", "isInner": False, "settings": st, "elements": children}
 
-def W(t, **s): return {"id": uid(), "elType": "widget", "widgetType": t, "settings": s, "elements": []}
+def W(t, **s):
+    if "width" in s:
+        s["_element_width"] = "initial"; s["_element_custom_width"] = s.pop("width")
+    if "width_mobile" in s:
+        s["_element_width_mobile"] = "initial"; s["_element_custom_width_mobile"] = s.pop("width_mobile")
+    return {"id": uid(), "elType": "widget", "widgetType": t, "settings": s, "elements": []}
 def H(text, tag="h2", cls="", **s): return W("heading", title=text, header_size=tag, _css_classes=cls, **s)
 def T(html, cls="ppx-body", **s): return W("text-editor", editor=html, _css_classes=cls, **s)
 def B(text, url, cls="ppx-btn", icon=None, **s):
@@ -35,7 +40,7 @@ def B(text, url, cls="ppx-btn", icon=None, **s):
     return W("button", **st)
 def ICONS(items, cls, view="inline"):
     return W("icon-list", view=view, _css_classes=cls, icon_list=[
-        {"_id": uid(), "text": t, "selected_icon": {"value": i, "library": "fa-solid"},
+        {"_id": uid(), "text": t, "selected_icon": {"value": i, "library": "fa-brands" if i.startswith("fab ") else "fa-solid"},
          **({"link": {"url": u, "is_external": "", "nofollow": ""}} if u else {})} for t, i, u in items])
 def row(children, g=24, **s): return con(children, flex_direction="row", flex_gap=gap(g), flex_wrap="wrap", **s)
 def col(children, g=16, **s): return con(children, flex_direction="column", flex_gap=gap(g), **s)
@@ -92,13 +97,13 @@ def feat(icon, title, desc):
 about = sec([row([
     con([W("image", image=img("portrait"), image_size="full", _css_classes="ppx-portrait"),
          W("image", image=img("prep"), image_size="medium_large", _css_classes="ppx-inset"),
-         H("Owner on every job", "p", "ppx-badge")], css_classes="ppx-aboutimg", position="relative", **wpc(46)),
+         H("Family owned &amp; operated", "p", "ppx-badge")], css_classes="ppx-aboutimg", **wpc(46)),
     col([H("About Platinum", "p", "ppx-eyebrow"),
          H("Your biggest investment, <em>painted like it's ours.</em>", "h2", "ppx-h2"),
          T("<p>Platinum Painting is a family owned business with over 15 years of house painting experience and three generations of trade knowledge. Brodie is on every job, and every one is finished to the highest standard, backed by a 5-year warranty on workmanship and products.</p>"),
          feat("fas fa-paint-roller", "Prepared by hand", "Every surface cleaned, filled and primed before a drop of colour."),
          feat("fas fa-fill-drip", "Premium Dulux systems", "Quality products chosen for Gold Coast sun, salt and storms."),
-         feat("fas fa-circle-check", "100% satisfaction", "We are not finished until you are happy with the result."),
+         feat("fas fa-check-circle", "100% satisfaction", "We are not finished until you are happy with the result."),
          row([B("Talk to Brodie →", "#quote"),
               col([H("Brodie Rogers", "p", "ppx-sign"), T("<p>Owner &amp; lead painter</p>", "ppx-sign-sub")], 4, width=sz(220))],
              24, flex_align_items="center")], 20, **wpc(48)),
@@ -130,21 +135,21 @@ def card(k, icon, title, desc):
                0, css_classes="ppx-card", **wpc(31.8))
 services = sec([
     row([col([H("Services", "p", "ppx-eyebrow"), H("Everything your property <em>needs.</em>", "h2", "ppx-h2")], 12, width=sz(55, "%"), width_mobile=sz(100, "%")),
-         ICONS([("5-year warranty", "fas fa-shield-halved", ""), ("Quotes in 24 hours", "fas fa-clock", ""), ("Spray equipped", "fas fa-spray-can", "")], "ppx-chip")],
+         ICONS([("5-year warranty", "fas fa-shield-alt", ""), ("Quotes in 24 hours", "fas fa-clock", ""), ("Spray equipped", "fas fa-spray-can", "")], "ppx-chip")],
         24, flex_align_items="flex-end", flex_justify_content="space-between", margin=px(0, 0, 48, 0)),
-    row([card("svc_res", "fas fa-house", "Residential painting", "Interior and exterior repaints with full preparation and coatings built for coastal weather."),
+    row([card("svc_res", "fas fa-home", "Residential painting", "Interior and exterior repaints with full preparation and coatings built for coastal weather."),
          card("svc_com", "fas fa-building", "Commercial &amp; strata", "Offices, retail and body corporate, with after-hours and weekend work."),
          card("svc_render", "fas fa-layer-group", "Render &amp; texture", "Cement and acrylic render over brick, block and Hebel. Bagged, stucco and Granosite finishes."),
-         card("svc_roof", "fas fa-house-chimney", "Roof restorations", "Clean, repair and re-coat concrete, terracotta and metal roofs for a fraction of replacement."),
+         card("svc_roof", "fas fa-hard-hat", "Roof restorations", "Clean, repair and re-coat concrete, terracotta and metal roofs for a fraction of replacement."),
          card("svc_deck", "fas fa-tree", "Timber &amp; decks", "Decks, pergolas, stairs and screens sanded, stained and sealed."),
-         card("svc_wash", "fas fa-droplet", "Pressure washing", "House washes, driveways, fences and pre-paint cleaning.")],
+         card("svc_wash", "fas fa-tint", "Pressure washing", "House washes, driveways, fences and pre-paint cleaning.")],
         28, flex_justify_content="space-between"),
 ], "ppx-glow", "services")
 
 def rcard(tag, quote, name, src):
     return col([row([W("star-rating", rating=5, star_style="star_fontawesome"), T(f"<p>{tag}</p>", "ppx-sign-sub")], 8,
                     flex_justify_content="space-between", flex_align_items="center"),
-                W("testimonial", testimonial_content=quote, testimonial_name=name, testimonial_job=src,
+                W("testimonial", testimonial_content=quote, testimonial_name=name, testimonial_job=src, testimonial_image={"url": "", "id": ""},
                   testimonial_image_position="aside", testimonial_alignment="left")],
                12, css_classes="ppx-rcard", padding=px(24), **wpc(48.5))
 reviews = sec([
@@ -212,13 +217,13 @@ header = [con([
     con([
         con([W("image", image=img("logo_white"), image_size="full", link_to="custom",
                link={"url": "/", "is_external": "", "nofollow": ""}, _css_classes="ppx-logo"),
-             W("html", html=van, _css_classes="ppx-van")], css_classes="ppx-logowrap", width=sz(170), width_mobile=sz(130),
-            position="relative"),
+             W("html", html=van, _css_classes="ppx-vanw")], css_classes="ppx-logowrap", width=sz(170), width_mobile=sz(130),
+            ),
         W("navigation-menu", menu="primary-menu", layout="horizontal", navmenu_align="center", dropdown="tablet",
           resp_align="left", full_width_dropdown="yes", pointer="none", color_menu_item="#FFFFFF", color_menu_item_hover="#FFFFFF",
-          _flex_grow=1, _element_width="auto", _flex_size="grow"),
+          _flex_size="grow"),
         con([B("0402 744 737", "tel:0402744737", "ppx-btn", "fas fa-phone", hide_mobile="hidden-mobile"),
-             B("Get a Quote", "/#quote")], flex_direction="row", flex_gap=gap(10), width={"unit": "auto", "size": "", "sizes": []}),
+             B("Get a Quote", "/#quote")], flex_direction="row", flex_gap=gap(10), width=sz(330), width_mobile=sz(130)),
     ], content_width="boxed", boxed_width=sz(1280), flex_direction="row", flex_align_items="center", flex_gap=gap(24),
         flex_wrap="nowrap", padding=px(16, 40), padding_mobile=px(12, 16), css_classes="ppx-hdr-bar"),
 ], inner=False, flex_direction="column", flex_gap=gap(0), css_classes="ppx-hdr")]
@@ -231,10 +236,10 @@ footer = [con([
              T("<p>Family owned painters for the Gold Coast and Northern NSW.</p>", "")], 12, **wpc(30)),
         col([H("Contact", "h4"), ICONS([("0402 744 737", "fas fa-phone", "tel:0402744737"),
                                         ("platinumpainting@outlook.com", "fas fa-envelope", "mailto:platinumpainting@outlook.com"),
-                                        ("Robina, Gold Coast QLD", "fas fa-location-dot", "")], "", "traditional")], 12, **wpc(22)),
-        col([H("Licensed", "h4"), ICONS([("QBCC 15250110", "fas fa-certificate", ""), ("ABN 85 350 605 698", "fas fa-file-lines", ""),
-                                         ("Fully insured", "fas fa-shield-halved", "")], "", "traditional")], 12, **wpc(20)),
-        col([H("Follow", "h4"), ICONS([("Instagram", "fab fa-instagram", "#"), ("Facebook", "fab fa-facebook", "#")], "", "traditional")], 12, **wpc(14)),
+                                        ("Robina, Gold Coast QLD", "fas fa-map-marker-alt", "")], "", "traditional")], 12, **wpc(22)),
+        col([H("Licensed", "h4"), ICONS([("QBCC 15250110", "fas fa-certificate", ""), ("ABN 85 350 605 698", "fas fa-file-alt", ""),
+                                         ("Fully insured", "fas fa-shield-alt", "")], "", "traditional")], 12, **wpc(20)),
+        col([H("Follow", "h4"), ICONS([("Instagram", "fab fa-instagram", "https://www.instagram.com/platinumpaintinggoldcoast/"), ("Facebook", "fab fa-facebook", "#")], "", "traditional")], 12, **wpc(14)),
     ], 32, flex_justify_content="space-between"),
     row([W("copyright", shortcode="© [hfe_current_year] Platinum Painting Gold Coast"),
          T('<p class="ppx-amber" style="font-size:12px">* Figures and accreditation to be confirmed by Brodie before launch.</p>', "")],

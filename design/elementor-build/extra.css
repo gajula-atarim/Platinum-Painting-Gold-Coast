@@ -1,0 +1,13 @@
+
+/* v3 header: van overlay wrapper + sticky blue bar */
+.ppx-vanw{position:absolute!important;inset:0;margin:0!important;pointer-events:none;z-index:3;width:100%!important}
+.ppx-vanw>.elementor-widget-container{position:static}
+#masthead:has(.ppx-hdr){position:sticky;top:-39px;z-index:999}
+@media (max-width:1024px){#masthead:has(.ppx-hdr){top:0}}
+.ppx-aboutimg{position:relative}
+/* v3 mobile fixes */
+.ppx-hdr-bar .ppx-logowrap,.ppx-hdr-bar .elementor-element-1264180{flex-shrink:0!important}
+.ppx-hdr-bar .elementor-widget-navigation-menu{min-width:0}
+@media (max-width:767px){.ppx-hdr-bar{--gap:10px;--row-gap:10px;--column-gap:10px}.ppx-hdr-bar .elementor-widget-navigation-menu .hfe-nav-menu__toggle{margin-left:auto}}
+.elementor-widget:has(>.ppx-ba){flex-shrink:0!important;width:100%}
+.ppx-hdr-bar .elementor-widget-navigation-menu{flex:1 1 0!important;width:auto!important;min-width:0!important}
