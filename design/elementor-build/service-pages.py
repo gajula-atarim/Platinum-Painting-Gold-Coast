@@ -56,20 +56,22 @@ def hero(num, eyebrow, h1_html, lead, pill_items, crumb_label, bg_id, side_id):
                 con([btn("Get a free quote →", QUOTE_CTA, "ppx-btn"),
                      btn("Call Brodie · 0402 744 737", "tel:0402744737", "ppx-btn ppx-btn--ghost")],
                     flex_direction="row", flex_wrap="wrap", flex_gap=gap(12))],
-               flex_gap=gap(16), width=W(52), width_mobile=W(100))
+               flex_gap=gap(16), width=W(56), width_mobile=W(100))
     right = con([im(side_id, "ppx-shero-img"), ratebox()],
-                css_classes="ppx-shero-media", flex_gap=gap(0), width=W(42), width_mobile=W(100))
+                css_classes="ppx-shero-media", flex_gap=gap(0),
+                width={"unit": "px", "size": 360, "sizes": []}, width_mobile=W(100))
     return section([
         heading(num, "ppx-bignum", "p"),
         con([left, right], flex_direction="row", flex_wrap="wrap", flex_align_items="center",
             flex_justify_content="space-between", flex_gap=gap(48)),
-    ], cls="ppx-shero ppx-dark e-no-lazyload", pad=(150, 110), padm=(104, 64),
+    ], cls="ppx-shero ppx-dark e-no-lazyload", pad=(110, 124), padm=(84, 72),
         background_background="classic",
         background_image={"id": bg_id, "url": U + M[bg_id], "source": "library"},
         background_position="center center", background_size="cover",
         background_overlay_background="gradient",
-        background_overlay_color="rgba(10,10,10,0.42)", background_overlay_color_b="rgba(10,10,10,0.90)",
-        background_overlay_gradient_type="linear", background_overlay_gradient_angle={"unit": "deg", "size": 180, "sizes": []})
+        background_overlay_color="rgba(10,10,10,0.96)", background_overlay_color_stop={"unit": "%", "size": 12, "sizes": []},
+        background_overlay_color_b="rgba(20,71,138,0.25)", background_overlay_color_b_stop={"unit": "%", "size": 100, "sizes": []},
+        background_overlay_gradient_type="linear", background_overlay_gradient_angle={"unit": "deg", "size": 100, "sizes": []})
 
 
 def marquee(words):
