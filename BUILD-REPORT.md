@@ -302,3 +302,37 @@ Below the ~12px readability floor. Pre-existing `pp2-` design detail.
 
 ## Not covered
 Chromium only — Firefox, Safari and Edge untested. Hover states and real-device touch behaviour not exercised.
+
+---
+
+# Fixed: hamburger menu text disappeared on tap
+
+**Reported:** tapping "Services" in the mobile menu made the text vanish.
+
+**Cause.** The desktop header sits on a blue bar, so its hover rule forces white:
+
+```css
+.ppx-hdr .hfe-nav-menu a.hfe-menu-item:hover{color:#fff!important; ...}
+```
+
+That selector also matches the **mobile hamburger dropdown**, whose panel is white — so the item became white on white. The dropdown's normal colour comes from `.ppx-hdr .hfe-dropdown a.hfe-menu-item{color:var(--ppx-black)!important}` (0,3,1), but the hover rule is (0,4,1) and therefore wins. Mobile browsers apply `:hover` on tap, so it fires on touch as well as pointer.
+
+**Scope was wider than reported:** all five top-level items (About Us, Services, Gallery, Testimonials, Contact Us) went invisible on tap, measured at `rgb(255,255,255)` on a `rgb(255,255,255)` panel — a contrast ratio of 1:1. It is only *noticeable* on Services, because that item stays on screen while its submenu opens; the others navigate away immediately. Submenu items were never affected — they have their own hover rule (`#1C5DB0` on `#EEF4FC`).
+
+**Fix** (appended to the service-pages CSS block for source order; it is a header fix, not service-page specific):
+
+```css
+.ppx-hdr .hfe-dropdown a.hfe-menu-item:hover,
+.ppx-hdr .hfe-dropdown a.hfe-menu-item:focus,
+.ppx-hdr .hfe-dropdown a.hfe-menu-item:active{color:var(--ppx-black)!important}
+```
+
+One specificity step above the offending rule and later in source order.
+
+**Verified after, with no regressions:**
+
+| Context | Hover colour |
+|---|---|
+| Mobile dropdown, all 5 top-level items | `rgb(10,10,10)` — visible |
+| Desktop top-level items (blue bar) | `rgb(255,255,255)` — unchanged |
+| Desktop submenu items | `rgb(28,93,176)` — unchanged |
