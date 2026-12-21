@@ -171,3 +171,35 @@ Verified: all five render as real URLs, 0 `#` links left in the hub's main conte
 
 ## Still open
 The hub **still carries the five full detail sections** (ids `interior-exterior`, `commercial`, `roof-restorations`, `timber-staining`, `render-coatings`) below the cards, which now duplicate the service pages and are no longer linked from anywhere. Worth deciding whether the hub should be trimmed to the cards plus the FAQ and CTA.
+
+---
+
+# Testimonials hero overlay dulled (page 357)
+
+The hero's background photo (`ppx-gal-curved-home.jpg`) was almost completely hidden behind a near-opaque brand-blue wash. The overlay is not an Elementor background-overlay — it is a `::before` rule in Customizer → Additional CSS on the `pp2-thero` class, which is used on **this page only** (`pp2-hero` is the shared class; `pp2-thero` is the testimonials variant), so the change is contained to this hero.
+
+```css
+/* was */
+.pp2-thero{min-height:0;background-color:#14478A}
+.pp2-thero::before{...linear-gradient(100deg,rgba(20,71,138,.97) 25%,rgba(20,71,138,.8) 60%,rgba(10,10,10,.45))}
+
+/* now */
+.pp2-thero{min-height:0;background-color:#16233A}
+.pp2-thero::before{...linear-gradient(100deg,rgba(12,26,45,.90) 0%,rgba(14,40,74,.72) 45%,rgba(16,52,96,.40) 70%,rgba(10,10,10,.25) 100%)}
+```
+
+Blue opacity drops from .97/.80 to .90/.72/.40, and the hue shifts off saturated brand blue toward neutral slate, so the rendered-home photo reads while the left side stays dark enough for the headline.
+
+The edit was made by exact string replacement with a guard: it aborted unless each old rule matched exactly once, so it could not partially apply or hit the wrong rule.
+
+**Measured after, by sampling the rendered pixels behind the text** (brightest quartile excluded so the glyphs themselves don't skew it):
+
+| Element | Contrast vs white |
+|---|---|
+| Headline | 13.2:1 (worst case 11.2:1) |
+| Lead paragraph | 15.4:1 (13.2:1) |
+| Breadcrumb | 12.6:1 (12.2:1) |
+
+All far above the WCAG AA 4.5:1 threshold. Checked at 1440px and 390px.
+
+**Not a site fault:** screenshots from this session show an Atarim toast reading "Failed to load site details" — the build container blocks `api.atarim.io` and `hh.atarim.io`, so the Atarim plugin cannot reach its API from here. It does not appear for normal visitors.
