@@ -222,3 +222,24 @@ CSS added so the links are invisible as links: `.ppx-mo-t a` keeps white, no und
 Verified live on all five pages: 4 cards each, exactly one distinct href per card, **no card links to the page it is on**, title renders `rgb(255,255,255)` with `text-decoration: none`, and clicking a card photo navigates to the right page with the right H1. The section is pixel-unchanged.
 
 **Note on verification:** the installer's own counters reported `card_image_links: 0`, which was a false alarm — the PHP `substr_count` patterns did not match WordPress's stored slash-escaping. The authoritative check was the rendered HTML, which showed all four anchors per card. `roundtrip_ok` was true throughout.
+
+---
+
+# Before/after text column now rides with the photo (pages 565, 567, 569)
+
+The before/after photo is a tall 4:5 panel (~819px at desktop) next to a ~327px text column, so the text sat still while a lot of empty space scrolled past it. The text column (`ppx-sbtext`) is now `position:sticky; top:116px` with the row aligned to the top, so it pins under the header and holds while the photo scrolls past, releasing at the end of the section — roughly 490px of travel. It reverts to normal flow at 1024px and below, where the columns stack.
+
+Only the three pages with a before/after section are affected: Interior & exterior (565), Roof restorations (567), Render coatings (569). Commercial and Timber have the recent-work photo strip instead and were untouched — the installer confirmed `has_sticky_class: false` for those two.
+
+## Why it did not work at first
+The first deploy applied cleanly but the text still tracked the image exactly (`textTop` and `imgTop` both ran to -900 instead of the text pinning at 116). The cause was **an inline `style="overflow: auto"` on `<body>`, added at runtime by a script**:
+
+- It is not in the server-rendered HTML, and it is absent with JavaScript disabled.
+- No stylesheet sets it — a full CSSOM scan of every rule matching `body`/`html` returned nothing.
+- It is not `pp.js` or `hello-frontend.js`; the exact script was not pinned down.
+
+`overflow-y: auto` makes `<body>` a scroll container, and `position:sticky` then resolves against body's scrollport, which never scrolls — so sticky silently does nothing. This would break **any** sticky element anywhere on the site, so it is worth tracking down separately.
+
+Fixed with `body.page-id-565,body.page-id-567,body.page-id-569{overflow-y:visible!important}` — `!important` beats the inline style, and the page-id scope keeps it off every other page, since `overflow-x: clip` elsewhere is load-bearing (the homepage marquee overhangs deliberately and is clipped).
+
+Verified across all three pages at 1440px: sticky engages, the text pins at exactly 116px while the photo continues past it, and no horizontal scrolling is introduced. At 390px it correctly computes to `static`.
