@@ -1,5 +1,15 @@
 /* ===== SERVICE INNER PAGES (ppx-s*) — appended after pages.css ===== */
 
+/* SITE HEADER FIX (not service-page specific; lives here for source order).
+   .ppx-hdr .hfe-nav-menu a.hfe-menu-item:hover forces white for the desktop
+   blue bar, but it also matches the mobile hamburger dropdown, whose panel is
+   white — so every top-level item turned white-on-white on hover/tap. It shows
+   up most on "Services", which stays on screen while its submenu opens.
+   This rule is one specificity step higher and later in source order. */
+.ppx-hdr .hfe-dropdown a.hfe-menu-item:hover,
+.ppx-hdr .hfe-dropdown a.hfe-menu-item:focus,
+.ppx-hdr .hfe-dropdown a.hfe-menu-item:active{color:var(--ppx-black)!important}
+
 /* hero */
 .ppx-shero{position:relative;overflow:hidden}
 .ppx-shero>.e-con-inner{position:relative;z-index:2}
