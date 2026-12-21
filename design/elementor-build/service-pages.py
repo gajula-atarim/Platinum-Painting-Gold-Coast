@@ -91,7 +91,7 @@ def included(h2, lead, media_id, badge, cards):
     return section([
         con([
             con([heading("What's included", "ppx-eyebrow", "p"), heading(h2),
-                 text(f"<p>{lead}</p>", "ppx-lead")],
+                 text(f"<p>{lead}</p>", "ppx-body ppx-lead--light")],
                 flex_gap=gap(14), width=W(100)),
         ], margin=px(0, 0, 44, 0), margin_mobile=px(0, 0, 26, 0)),
         con([
@@ -116,7 +116,7 @@ def beforeafter(h2, lead, checks, before_id, after_id, cap_a, cap_b):
           'window.addEventListener("pointerup",function(){d=false});});})();</script>')
     return section([con([
         con([heading("Before &amp; after", "ppx-eyebrow", "p"), heading(h2),
-             text(f"<p>{lead}</p>", "ppx-lead"), ticks(checks),
+             text(f"<p>{lead}</p>", "ppx-body ppx-lead--light"), ticks(checks),
              btn("See more in the gallery →", GALLERY_URL, "ppx-btn ppx-btn--line")],
             flex_gap=gap(18), width=W(42), width_mobile=W(100)),
         con([im(before_id, "ppx-sba-b"), im(after_id, "ppx-sba-a"), html(ui)],
@@ -127,7 +127,7 @@ def beforeafter(h2, lead, checks, before_id, after_id, cap_a, cap_b):
 
 def strip(eyebrow, h2, lead, shots):
     return section([
-        con([heading(eyebrow, "ppx-eyebrow", "p"), heading(h2), text(f"<p>{lead}</p>", "ppx-lead")],
+        con([heading(eyebrow, "ppx-eyebrow", "p"), heading(h2), text(f"<p>{lead}</p>", "ppx-body ppx-lead--light")],
             flex_gap=gap(14), margin=px(0, 0, 40, 0), margin_mobile=px(0, 0, 24, 0)),
         con([con([im(i, "ppx-st-img"), heading(cap, "ppx-st-cap", "p")],
                  css_classes="ppx-st", flex_gap=gap(0), width=W(18.5), width_tablet=W(31.5), width_mobile=W(47))
@@ -175,7 +175,7 @@ def faq(h2, items):
     return section([
         con([
             con([heading("FAQ", "ppx-eyebrow", "p"), heading(h2),
-                 text("<p>Anything else, ask Brodie directly.</p>", "ppx-lead"),
+                 text("<p>Anything else, ask Brodie directly.</p>", "ppx-body ppx-lead--light"),
                  btn("0402 744 737", "tel:0402744737", "ppx-btn ppx-btn--line")],
                 flex_gap=gap(14), width=W(34), width_mobile=W(100)),
             con([w("toggle", "ppx-faq", tabs=[{"_id": nid(), "tab_title": q, "tab_content": f"<p>{a}</p>"} for q, a in items],

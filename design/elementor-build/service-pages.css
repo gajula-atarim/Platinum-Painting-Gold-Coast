@@ -6,6 +6,8 @@
 .ppx-bignum{position:absolute!important;right:40px;bottom:-78px;z-index:1;pointer-events:none;width:auto!important}
 .ppx-bignum .elementor-heading-title{font-family:Fraunces,Georgia,serif!important;font-size:420px;line-height:.8;color:transparent;-webkit-text-stroke:2px rgba(251,188,4,.55)}
 .ppx-shero .ppx-lead{max-width:600px}
+/* lead paragraphs on light sections: .ppx-lead is white-on-dark, so these use .ppx-body */
+.ppx-lead--light p{font-size:18px;line-height:1.65;color:#3D4756;max-width:620px}
 .ppx-spills{margin-top:4px}
 .ppx-spill{width:auto!important}
 .ppx-spill .elementor-heading-title{font-family:Manrope,sans-serif!important;font-size:13px!important;font-weight:600!important;letter-spacing:0;color:#fff!important;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.26);border-radius:999px;padding:7px 15px;display:inline-block;backdrop-filter:blur(6px)}
