@@ -118,10 +118,10 @@ def beforeafter(h2, lead, checks, before_id, after_id, cap_a, cap_b):
         con([heading("Before &amp; after", "ppx-eyebrow", "p"), heading(h2),
              text(f"<p>{lead}</p>", "ppx-body ppx-lead--light"), ticks(checks),
              btn("See more in the gallery →", GALLERY_URL, "ppx-btn ppx-btn--line")],
-            flex_gap=gap(18), width=W(42), width_mobile=W(100)),
+            css_classes="ppx-sbtext", flex_gap=gap(18), width=W(42), width_mobile=W(100)),
         con([im(before_id, "ppx-sba-b"), im(after_id, "ppx-sba-a"), html(ui)],
             css_classes="ppx-sba", flex_gap=gap(0), width=W(52), width_mobile=W(100)),
-    ], flex_direction="row", flex_wrap="wrap", flex_align_items="center",
+    ], flex_direction="row", flex_wrap="wrap", flex_align_items="flex-start",
         flex_justify_content="space-between", flex_gap=gap(48))], cls="ppx-glow")
 
 
