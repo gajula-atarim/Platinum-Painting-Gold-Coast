@@ -196,10 +196,14 @@ def more(current):
             flex_direction="row", flex_wrap="wrap", flex_align_items="flex-end",
             flex_justify_content="space-between", flex_gap=gap(24),
             margin=px(0, 0, 36, 0), margin_mobile=px(0, 0, 24, 0)),
-        con([con([im(i, "ppx-mo-img"),
-                  con([heading(n, "ppx-mo-n", "p"), heading(t, "ppx-mo-t", "h3")], css_classes="ppx-mo-c", flex_gap=gap(6))],
-                 css_classes="ppx-mo", flex_gap=gap(0), width=W(23.5), width_tablet=W(48), width_mobile=W(100),
-                 link={"url": f"/services/{slug}/", "is_external": "", "nofollow": ""})
+        con([con([w("image", "ppx-mo-img",
+                    image={"id": i, "url": U + M[i], "source": "library"}, image_size="large",
+                    link_to="custom", link={"url": f"/services/{slug}/", "is_external": "", "nofollow": ""}),
+                  con([heading(n, "ppx-mo-n", "p"),
+                       w("heading", "ppx-mo-t", title=t, header_size="h3",
+                         link={"url": f"/services/{slug}/", "is_external": "", "nofollow": ""})],
+                      css_classes="ppx-mo-c", flex_gap=gap(6))],
+                 css_classes="ppx-mo", flex_gap=gap(0), width=W(23.5), width_tablet=W(48), width_mobile=W(100))
              for n, t, slug, i in cards],
             flex_direction="row", flex_wrap="wrap", flex_justify_content="space-between", flex_gap=gap(20)),
     ], cls="ppx-dots")
