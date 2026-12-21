@@ -365,3 +365,34 @@ Trustindex's stylesheet is linked from `<body>`, i.e. **after** Additional CSS i
 | 1024, 1440 | 30×30 visible | at card sides (unchanged) | yes | none |
 
 `.ti-prev` being hidden on the first slide is Trustindex's own behaviour, not a fault — it appears once you advance.
+
+---
+
+# Re-verification — all 11 pages, mobile and tablet
+
+Run after the sticky column, card links, hero overlay, menu fix, lightbox and carousel work.
+
+## Sweep: 11 pages × 9 widths (320–1920) = 99 combinations
+**0 horizontal overflow · 0 JavaScript errors · 0 failed requests.**
+Two recurring non-faults, both previously identified: the gallery lightbox's `<img>` with no `src` until a photo opens (9 rows), and the 10px "FINISHED COLOUR" label on /services/ (9 rows).
+
+## Correction to the earlier audit
+The first audit judged overflow with `scrollWidth > clientWidth`. **That test is blind on this site**, because `body` carries `overflow-x: clip` — content can overrun the viewport, be cut off, and still report no overflow. A stricter pass was run that measures every content-bearing element's box against the viewport and ignores clipping.
+
+Result: **no genuine clipped overflow on any page.** Every hit was decorative and intentional — the header van cutout (`ppx-van`, deliberately offset left), the keyword marquee tracks, the Trustindex carousel track, and the gallery's fanned photo cluster, each clipped by its own container by design.
+
+## Functional checks, 11 pages × 390px and 768px = 22 combinations
+| Check | Result |
+|---|---|
+| Hamburger opens, 5 items, 0 dead links | pass, 22/22 |
+| Menu item colour on tap (the white-on-white bug) | pass, 22/22 |
+| Footer: 18 links, 0 dead | pass, 22/22 |
+| Homepage carousel arrow 30×30 with chevron inside | pass, both widths |
+| Gallery lightbox opens (`1 / 14`) and closes on Esc | pass, both widths |
+| Service pages: 4/4 cross-link cards linked | pass, 10/10 |
+| Sticky before/after column reverts to `static` | pass on all three B/A pages |
+
+## Known and unchanged
+- **Header logo still squashed** (39% at ≤349px) — awaiting a decision on the trade-off.
+- **Tap targets below 24×24** — footer links 21px, breadcrumb 18px, FAQ titles 16px.
+- **Homepage Google Maps embed cannot be verified from this container**: `www.google.com` and `maps.google.com` are blocked by the build environment's network policy, so the iframe renders blank here regardless of its state. The iframe element itself measures correctly (359×480 at 411px, no stray width/height attributes, `loading="lazy"`).
