@@ -243,3 +243,62 @@ The first deploy applied cleanly but the text still tracked the image exactly (`
 Fixed with `body.page-id-565,body.page-id-567,body.page-id-569{overflow-y:visible!important}` — `!important` beats the inline style, and the page-id scope keeps it off every other page, since `overflow-x: clip` elsewhere is load-bearing (the homepage marquee overhangs deliberately and is clipped).
 
 Verified across all three pages at 1440px: sticky engages, the text pins at exactly 116px while the photo continues past it, and no horizontal scrolling is introduced. At 390px it correctly computes to `static`.
+
+---
+
+# Responsive audit — all 11 pages
+
+Automated sweep in Chromium. Pass 1: 11 pages × 9 widths (320, 360, 390, 430, 768, 1024, 1280, 1440, 1920) = **99 combinations**. Pass 2: 11 pages × 3 widths (320, 390, 768) with touch emulation, for tap targets, clipped text and image distortion.
+
+## Clean across all 99 combinations
+| Check | Result |
+|---|---|
+| Horizontal overflow | **0** |
+| JavaScript errors | **0** |
+| Failed requests (4xx/5xx) | **0** |
+| Broken images | 0 real |
+| Text clipped by fixed heights | 0 |
+| Unclipped elements wider than viewport | 0 real |
+
+## Findings
+
+### 1. Header logo is squashed at every width (pre-existing, header template 75)
+Natural `ppx-logo-white.png` is 612×235 (ratio 2.60). Rendered:
+
+| Width | Rendered | Ratio | Distortion |
+|---|---|---|---|
+| 1440 / 768 | 150×64 | 2.34 | ~10% |
+| 390–430 | 110×48 | 2.29 | ~12% |
+| 360 | 92×48 | 1.92 | ~26% |
+| ≤349 | 76×48 | 1.58 | **~39%** |
+
+Cause: `.ppx-logo img{height:64px!important;width:auto!important}` (48px under 767px) forces the height, while `max-width:100%` clamps the width against a deliberately narrowed box — `.ppx-hdr-bar .ppx-logowrap{width:112px}` at ≤389px and `96px` at ≤349px. `object-fit` is `fill`, so the image squashes rather than scaling.
+
+Trialled fix (verified in-browser, restores 2.60 at every width with no overflow):
+```css
+.ppx-logo img{height:auto!important;width:auto!important;max-height:64px;max-width:100%;object-fit:contain}
+@media (max-width:767px){.ppx-logo img{max-height:48px!important}}
+```
+**Trade-off, needs a decision:** correcting the ratio makes the logo shorter at small widths (29px tall at 320px rather than 48px squashed). The alternative is widening the logo box on small screens, which competes with the phone button, quote button and hamburger that the 96px clamp was added to accommodate. Not applied.
+
+### 2. Tap targets below the WCAG 2.5.8 AA minimum of 24×24 (pre-existing)
+9–18 per page at 390px.
+
+| Element | Size | Pages |
+|---|---|---|
+| All 9 footer links (services, phone, email, Instagram, Facebook) | 21px tall (full width) | every page |
+| Breadcrumb "Home" | 18×35 | 5 |
+| FAQ accordion titles | 16px tall | services + service pages |
+
+Horizontal size is fine (footer links span the column); they are simply too short. Fix is vertical padding on those links. Not applied.
+
+### 3. "FINISHED COLOUR" label renders at 10px on /services/
+Below the ~12px readability floor. Pre-existing `pp2-` design detail.
+
+## Checked and dismissed (not faults)
+- **Gallery "broken image"** — the lightbox's own `<img>`, which has no `src` until a photo is opened. Zero-size, `offsetParent` null, inside `.pp2-lb`. A 1×1 transparent placeholder would keep future audits clean.
+- **About-us elements 1821–2324px wide** — the marquee track, clipped by `body{overflow-x:clip}`, which is intentional.
+- **"Skip to main content" at 1×1** — correct hidden skip-link behaviour; visible on focus.
+
+## Not covered
+Chromium only — Firefox, Safari and Edge untested. Hover states and real-device touch behaviour not exercised.
