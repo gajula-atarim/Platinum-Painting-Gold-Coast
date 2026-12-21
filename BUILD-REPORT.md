@@ -413,7 +413,17 @@ All three were real and are now live. Scoped to `max-width:767px`; tablet and de
 | 430 | 1 col, 586px | 2 cols (199px), 314px |
 
 ### 2. Hero crop put Brodie's face behind the headline
-`.pp2-ahero-img img` used `object-position:50% 18%`. On mobile the image goes full width at 45% opacity, so the face sat centred — directly behind "One painter. / Every job." (H1 spans 26–276px of 390). Now `72% 8%`, which moves the face right and up, clear of the left-aligned text. Confirmed in a before/after render.
+`.pp2-ahero-img img` used `object-position:50% 18%`. On mobile the image goes full width at 45% opacity, so the face sat centred — directly behind "One painter. / Every job." (H1 spans 26–276px of 390).
+
+Two changes were needed. Re-cropping to `72% 8%` moved the face right and up, but his chin was still behind the headline and pills. The text block now also starts lower: `.pp2-hero .pp2-hero-c` padding-top goes from **72px to 142px** below 768px, which puts the face entirely above the text.
+
+| Width | H1 top before | H1 top after | Hero height |
+|---|---|---|---|
+| 320 | 313px | 383px | 823px |
+| 390 | 292px | 362px | 802px |
+| 430 | 292px | 362px | 802px |
+
+Tablet and desktop keep their own 96px padding and are untouched. Three padding values were rendered side by side (72 / 142 / 182px) and 142px was chosen as the smallest that fully clears the face.
 
 ### 3. "Where it's won" photo card was too short
 `.pp2-bt-photo` measured only **210px** tall on mobile, so the gold badge, heading and two lines of body were crammed into the bottom — over the brightest part of the photo, where the white heading was hard to read. Now `min-height:300px`, and the scrim gradient starts at 22% instead of 40% so the text has something dark under it. More of the photo is visible and the text is legible.
