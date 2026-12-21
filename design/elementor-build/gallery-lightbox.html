@@ -6,8 +6,9 @@
 .pp2-lb img{max-width:100%;max-height:80vh;width:auto;height:auto;border-radius:12px;object-fit:contain;box-shadow:0 30px 80px rgba(0,0,0,.6);background:#101722}
 .pp2-lb figcaption{color:#fff;font:600 15px/1.4 Manrope,sans-serif;text-align:center}
 .pp2-lb figcaption span{display:block;margin-top:4px;color:#9FB6D4;font-weight:500;font-size:13px}
-.pp2-lb button{position:absolute;display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;font:400 26px/1 Manrope,sans-serif;cursor:pointer;transition:background .2s}
-.pp2-lb button:hover,.pp2-lb button:focus-visible{background:rgba(255,255,255,.26);outline:none}
+/* theme/Elementor button styles win on specificity here, hence !important */
+.pp2-lb button,.pp2-lb button:visited{position:absolute;display:flex;align-items:center;justify-content:center;width:52px;height:52px;padding:0;border-radius:50%!important;background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.3)!important;color:#fff!important;font:400 26px/1 Manrope,sans-serif!important;text-shadow:none;box-shadow:none!important;cursor:pointer;transition:background .2s}
+.pp2-lb button:hover,.pp2-lb button:focus-visible{background:rgba(255,255,255,.3)!important;color:#fff!important;outline:none}
 .pp2-lb-x{top:20px;right:20px}
 .pp2-lb-p{left:20px;top:50%;transform:translateY(-50%)}
 .pp2-lb-n{right:20px;top:50%;transform:translateY(-50%)}
