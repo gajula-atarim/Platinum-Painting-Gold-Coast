@@ -54,3 +54,54 @@ Hero (H1 word reveal, quarter-circle image grid, rings, pulse hub, floating cans
 - Responsive sweep (2026-11-16, Chromium via Atarim screenshots) at 320, 360, 375, 390, 430, 768, 1024, 1366, 1440 and 1920px: no horizontal scrolling. Every full-page capture is exactly the viewport width. An overflow probe with the page clip removed shows the only overhang is the rainbow marquee band, which is intentional and clipped. No layout breakdown found. Fixed: email breaking mid-word at 320px, and the "Why It Matters" and Before/After paint cans overlapping text at 1366px. Not tested: Firefox, Safari, Edge.
 - Header search removed (2026-11-16): the UAE search button and its divider were deleted from the Site Header template. Verified at 10 widths: phone/tablet header pixel-identical (search was already hidden there); desktop header changed only by the removed search (menu re-centred about 30px right); page heights and widths unchanged; no horizontal scrolling.
 - Testimonials (2026-11-16): the "Customer Name / Suburb" placeholders were replaced with sample reviewer names and Gold Coast suburbs, and 3 sample reviews were added (8 total; carousel verified at 1440 and 390px). **These are invented staging placeholders. Replace them with genuine customer reviews before launch:** publishing fabricated testimonials as real reviews is misleading conduct under Australian Consumer Law (ACCC).
+
+---
+
+# Service Inner Pages Build Report
+
+Source design: `design/original/` brand kit (`pages/services-*.html`, approved). Build tooling: `design/elementor-build/service-pages.py` + `service-pages.css`.
+
+## Pages built
+| Page | ID | URL | Sections |
+|---|---|---|---|
+| Interior & Exterior Painting | 565 | `/services/interior-exterior-painting/` | 9 |
+| Commercial & Strata Painting | 566 | `/services/commercial-strata-painting/` | 9 |
+| Roof Restorations | 567 | `/services/roof-restorations/` | 9 |
+| Timber Restorations | 568 | `/services/timber-restorations/` | 9 |
+| Render Coatings | 569 | `/services/render-coatings/` | 9 |
+
+All five are children of Services (355), template **Elementor Full Width** (`elementor_header_footer`), published, with Yoast title + meta description set.
+
+## Section order (all pages)
+Hero (breadcrumb, eyebrow, H1, lead, 4 pills, 2 CTAs, rotated photo card, 5.0 Google badge, outline numeral) · keyword marquee · What's included (feature photo + caption badge + 6 numbered cards) · **Before/after drag slider** (interior, roof, render) *or* **recent-work strip of 5** (commercial, timber) · 4-step process (dark) · Google review · 4-item FAQ accordion · cross-links to the other four services · CTA.
+
+## Elementor editability
+Native widgets throughout: Heading, Text Editor, Image, Button, Icon List, Star Rating, Toggle (FAQ), inside Flexbox Containers with `ppx-` classes.
+- **HTML widgets (2 per page, decorative):** the scrolling keyword marquee, and the before/after handle + drag script. The two before/after photos are editable Image widgets; only the handle is markup.
+- **No shortcodes.** CTAs link to `/contact-us/#quote`.
+- Styling lives in Customizer → Additional CSS, appended after the existing `ppx-` blocks under the marker `/* ===== SERVICE INNER PAGES (ppx-s*) ... */`. Re-running the installer replaces that block in place rather than appending a copy.
+
+## Media
+No uploads needed — all 35 photos the designs call for were already in the library (matched by dimensions + byte size). Media IDs are pinned in `service-pages.py`'s `M` map.
+
+## QA
+- **Viewports:** 1440, 768, 390 on all five pages. No horizontal overflow, no broken images, exactly one H1 per page, no JavaScript errors.
+- **Before/after slider:** driven with a real pointer; clip-path tracks to 20% / 80% correctly.
+- **Contrast audit:** every heading, paragraph and list item checked programmatically. Only remaining flags are false positives where the background is a gradient or photo (hero, CTA panel, photo-card captions), all confirmed readable in renders.
+- Browsers: **Chromium only.** Firefox, Safari and Edge not tested. Hover states not interactively tested.
+
+## Fixes made during QA (each caught against the rendered page, not the markup)
+1. `.ppx-marq` / `@keyframes ppx-marq` already existed in the live Additional CSS — renamed to `ppx-smarq` to avoid breaking the existing marquee elsewhere on the site.
+2. Marquee was blue; the design is **yellow** `#FBBC04` with near-black text. Hero primary CTA likewise yellow.
+3. Hero photo rebuilt as the design's fixed 360×300 card with a 6px white border and 2° rotation (was a 42% column).
+4. Hero overlay: Elementor defaults a background overlay to `opacity:0.5`, halving the gradient and leaving headline and lead hard to read over the photo. Set to 1.
+5. Recent-work strip: 5 cards at 19% + gaps exceeded the 1200px row, wrapping the fifth. Now 18.5%.
+6. Numbered cards wrapped to badge-above-text on mobile; pinned to one row.
+7. **Four lead paragraphs per page rendered white-on-white** — `.ppx-lead` is the hero's white-on-dark style, reused on light sections. Switched to `.ppx-body` + `.ppx-lead--light`.
+
+## Outstanding / needs the client
+1. **15 FAQ answers are newly written, not from the design.** Each accordion exported with only answer 01; 02–04 were collapsed panels with no copy in the markup. Written in the site's existing voice. **Brodie should review before launch** — several make factual claims (repaint timeframes, deck re-coat intervals, licence and insurance details).
+2. **The Services hub (355) still links to in-page anchors `#s1`–`#s5`, not these pages**, so they are reachable only by direct URL. The kit README flagged this as a client decision. One-line change per card.
+3. Header/footer navigation does not list the service pages.
+4. The timber page's recent-work copy says "More before and after shots are coming from the client" — as written in the design.
+5. Site is still **noindex** (staging). Switch on before launch.
