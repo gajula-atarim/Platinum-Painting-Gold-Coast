@@ -74,8 +74,8 @@ def hero(num, eyebrow, h1_html, lead, pill_items, crumb_label, bg_id, side_id):
 
 def marquee(words):
     run = "".join(f'<span>{t}</span><span aria-hidden="true">✦</span>' for t in words)
-    return section([html(f'<div class="ppx-marq" aria-hidden="true"><div class="ppx-marq-t">{run}{run}{run}</div></div>')],
-                   cls="ppx-marq-s", pad=(0, 0), padm=(0, 0),
+    return section([html(f'<div class="ppx-smarq" aria-hidden="true"><div class="ppx-smarq-t">{run}{run}{run}</div></div>')],
+                   cls="ppx-smarq-s", pad=(0, 0), padm=(0, 0),
                    content_width="full", boxed_width={"unit": "%", "size": 100, "sizes": []})
 
 

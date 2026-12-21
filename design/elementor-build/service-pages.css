@@ -26,13 +26,13 @@
 }
 
 /* marquee */
-.ppx-marq-s{padding:0!important}
-.ppx-marq{overflow:hidden;background:linear-gradient(90deg,#14478A,#1C5DB0);padding:16px 0}
-.ppx-marq-t{display:flex;align-items:center;gap:28px;width:max-content;animation:ppx-marq 44s linear infinite}
-.ppx-marq-t span{font-family:Manrope,sans-serif;font-size:13px;font-weight:700;letter-spacing:.16em;color:#fff;white-space:nowrap}
-.ppx-marq-t span[aria-hidden]{color:#FBBC04}
-@keyframes ppx-marq{from{transform:translateX(0)}to{transform:translateX(-33.333%)}}
-@media (prefers-reduced-motion:reduce){.ppx-marq-t{animation:none}}
+.ppx-smarq-s{padding:0!important}
+.ppx-smarq{overflow:hidden;background:linear-gradient(90deg,#14478A,#1C5DB0);padding:16px 0}
+.ppx-smarq-t{display:flex;align-items:center;gap:28px;width:max-content;animation:ppx-smarq 44s linear infinite}
+.ppx-smarq-t span{font-family:Manrope,sans-serif;font-size:13px;font-weight:700;letter-spacing:.16em;color:#fff;white-space:nowrap}
+.ppx-smarq-t span[aria-hidden]{color:#FBBC04}
+@keyframes ppx-smarq{from{transform:translateX(0)}to{transform:translateX(-33.333%)}}
+@media (prefers-reduced-motion:reduce){.ppx-smarq-t{animation:none}}
 
 /* what's included */
 .ppx-ic-media{position:relative}
