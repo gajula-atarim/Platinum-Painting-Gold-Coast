@@ -101,7 +101,7 @@ No uploads needed — all 35 photos the designs call for were already in the lib
 
 ## Outstanding / needs the client
 1. **15 FAQ answers are newly written, not from the design.** Each accordion exported with only answer 01; 02–04 were collapsed panels with no copy in the markup. Written in the site's existing voice. **Brodie should review before launch** — several make factual claims (repaint timeframes, deck re-coat intervals, licence and insurance details).
-2. **The Services hub (355) still links to in-page anchors `#s1`–`#s5`, not these pages.** The kit README flagged this as a client decision. One-line change per card.
+2. ~~The Services hub (355) still links to in-page anchors.~~ **Fixed** — see Services hub below.
 3. ~~Header/footer navigation does not list the service pages.~~ **Fixed** — see Navigation below.
 4. The timber page's recent-work copy says "More before and after shots are coming from the client" — as written in the design.
 5. Site is still **noindex** (staging). Switch on before launch.
@@ -149,3 +149,25 @@ An earlier claim in this session that 24 images were "served at more than twice 
 
 ## Note
 The gallery page has **no source in this repo** — unlike the service pages it was edited as live Elementor data, so a future `pp2-` rebuild elsewhere could drop this widget again.
+
+
+---
+
+# Services hub cards repointed (page 355)
+
+The hub's 01–05 list is an Elementor **icon-list** widget (`c99703c`, class `pp2-snav`), not the `ppx-jump` chips in `pages.py` — the live hub, like the gallery, was rebuilt as a `pp2-` design after the generator ran. Its five items pointed at in-page anchors.
+
+| Item `_id` | Label | Was | Now |
+|---|---|---|---|
+| `e4407d0` | Interior & exterior painting | `#interior-exterior` | `/services/interior-exterior-painting/` |
+| `54c48cd` | Commercial & strata painting | `#commercial` | `/services/commercial-strata-painting/` |
+| `c7244d6` | Roof restorations | `#roof-restorations` | `/services/roof-restorations/` |
+| `063d167` | Timber restorations | `#timber-staining` | `/services/timber-restorations/` |
+| `0a9ce4c` | Render coatings | `#render-coatings` | `/services/render-coatings/` |
+
+Note the fourth anchor was `#timber-staining` while the page slug is `timber-restorations`, so items were matched by `_id` **and** label text rather than by anchor; a mismatch would have been skipped and reported. Every target was checked with `url_to_postid` before writing.
+
+Verified: all five render as real URLs, 0 `#` links left in the hub's main content (only the skip link), clicking card 01 lands on `/services/interior-exterior-painting/` with the right H1, no overflow, no JS errors, no failed requests.
+
+## Still open
+The hub **still carries the five full detail sections** (ids `interior-exterior`, `commercial`, `roof-restorations`, `timber-staining`, `render-coatings`) below the cards, which now duplicate the service pages and are no longer linked from anywhere. Worth deciding whether the hub should be trimmed to the cards plus the FAQ and CTA.
