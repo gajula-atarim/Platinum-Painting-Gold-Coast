@@ -60,7 +60,11 @@
 @media (max-width:767px){.ppx-ic-img img{height:300px!important;border-radius:20px}}
 
 /* before / after */
-/* the photo column is tall; the text rides alongside it while it scrolls */
+/* the photo column is tall; the text rides alongside it while it scrolls.
+   A site script puts an inline overflow:auto on <body> at runtime, which makes
+   body a scroll container and stops position:sticky working. Overridden only on
+   the three pages that have a before/after section. */
+body.page-id-565,body.page-id-567,body.page-id-569{overflow-y:visible!important}
 .ppx-sbtext{position:sticky;top:116px;align-self:flex-start}
 @media (max-width:1024px){.ppx-sbtext{position:static;top:auto}}
 .ppx-sba{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/5;background:#111;user-select:none;touch-action:pan-y;--p:50%}
