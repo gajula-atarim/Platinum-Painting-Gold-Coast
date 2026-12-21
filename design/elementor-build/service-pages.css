@@ -23,8 +23,10 @@
     display:flex!important;position:absolute!important;top:100%!important;left:0!important;right:0!important;
     width:100%!important;height:auto!important;margin:14px 0 0!important;
     justify-content:center!important;align-items:center!important;gap:20px!important}
-  .ti-widget.ti-goog .ti-controls .ti-prev{order:0;position:static!important;left:auto!important;right:auto!important}
-  .ti-widget.ti-goog .ti-controls .ti-next{order:1;position:static!important;left:auto!important;right:auto!important}
+  /* relative, not static: the chevron is a ::before positioned absolutely, so the
+     arrow must stay a containing block or the chevron escapes to the carousel. */
+  .ti-widget.ti-goog .ti-controls .ti-prev{order:0;position:relative!important;left:auto!important;right:auto!important}
+  .ti-widget.ti-goog .ti-controls .ti-next{order:1;position:relative!important;left:auto!important;right:auto!important}
   .ti-widget.ti-goog .ti-controls-line{display:none!important}
 }
 
