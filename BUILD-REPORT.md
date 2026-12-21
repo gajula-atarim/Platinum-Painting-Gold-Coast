@@ -336,3 +336,32 @@ One specificity step above the offending rule and later in source order.
 | Mobile dropdown, all 5 top-level items | `rgb(10,10,10)` — visible |
 | Desktop top-level items (blue bar) | `rgb(255,255,255)` — unchanged |
 | Desktop submenu items | `rgb(28,93,176)` — unchanged |
+
+---
+
+# Fixed: testimonial carousel had no arrows on mobile or tablet
+
+**Reported:** no arrows to scroll the testimonials on mobile and tablet.
+
+The carousel is the **Trustindex Google-reviews widget on the homepage**. (`/testimonials/` has no carousel — its reviews are a static layout, so nothing to fix there.)
+
+**Cause — Trustindex's own stylesheet:**
+```css
+.ti-widget.ti-goog .ti-controls{display:none}                 /* base */
+@media (min-width:1024px){.ti-widget.ti-goog .ti-controls{display:block}}
+@media (max-width:479px){.ti-widget.ti-goog .ti-controls-line{display:block!important}}
+```
+So arrows appear only at **≥1024px**, and a drag-line only at **≤479px**. Between **480px and 1023px there was no navigation at all** — no arrows, no line. Below 1024px the arrows measured `0×0` while still reporting `display:block`, because their parent `.ti-controls` was hidden.
+
+Trustindex's stylesheet is linked from `<body>`, i.e. **after** Additional CSS in document order, so it wins on equal specificity — every override needs `!important`.
+
+**Fix** (below 1024px only; desktop untouched): show `.ti-controls`, and move the arrows **under the review card, centred**, with `order` so prev sits left of next. A first attempt left them overlaid at the card edges as on desktop, which covered the review text at 390px — visible in testing, hence the change to a control row beneath. The `≤479px` drag-line is hidden so there is only one set of controls.
+
+**Verified live at 8 widths:**
+
+| Width | Arrow | Position | Advances on click | Overflow |
+|---|---|---|---|---|
+| 360, 390, 480, 600, 768, 1023 | 30×30 visible | below card | yes | none |
+| 1024, 1440 | 30×30 visible | at card sides (unchanged) | yes | none |
+
+`.ti-prev` being hidden on the first slide is Trustindex's own behaviour, not a fault — it appears once you advance.
