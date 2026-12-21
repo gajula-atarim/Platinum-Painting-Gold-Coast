@@ -396,3 +396,33 @@ Result: **no genuine clipped overflow on any page.** Every hit was decorative an
 - **Header logo still squashed** (39% at ≤349px) — awaiting a decision on the trade-off.
 - **Tap targets below 24×24** — footer links 21px, breadcrumb 18px, FAQ titles 16px.
 - **Homepage Google Maps embed cannot be verified from this container**: `www.google.com` and `maps.google.com` are blocked by the build environment's network policy, so the iframe renders blank here regardless of its state. The iframe element itself measures correctly (359×480 at 411px, no stray width/height attributes, `loading="lazy"`).
+
+---
+
+# About page — three mobile layout fixes
+
+All three were real and are now live. Scoped to `max-width:767px`; tablet and desktop are untouched.
+
+### 1. Credibility strip collapsed to one column
+`.pp2-cred` is a grid: 4 columns at desktop, `1fr 1fr` at ≤1024px, but **`1fr` at ≤767px** — so the four trust points stacked into a 586px blue slab. Mobile now uses the same 2×2 as tablet.
+
+| Width | Before | After |
+|---|---|---|
+| 320 | 1 col, 586px | 2 cols (144px), 376px |
+| 390 | 1 col, 586px | 2 cols (179px), 354px |
+| 430 | 1 col, 586px | 2 cols (199px), 314px |
+
+### 2. Hero crop put Brodie's face behind the headline
+`.pp2-ahero-img img` used `object-position:50% 18%`. On mobile the image goes full width at 45% opacity, so the face sat centred — directly behind "One painter. / Every job." (H1 spans 26–276px of 390). Now `72% 8%`, which moves the face right and up, clear of the left-aligned text. Confirmed in a before/after render.
+
+### 3. "Where it's won" photo card was too short
+`.pp2-bt-photo` measured only **210px** tall on mobile, so the gold badge, heading and two lines of body were crammed into the bottom — over the brightest part of the photo, where the white heading was hard to read. Now `min-height:300px`, and the scrim gradient starts at 22% instead of 40% so the text has something dark under it. More of the photo is visible and the text is legible.
+
+## Verified after
+320 / 390 / 430 / 768 / 1024 / 1440 — fixes apply only below 768px, desktop and tablet values unchanged (`50% 18%` crop, 210px and 478px photo card, 2-col and 4-col strip), no horizontal overflow, no JavaScript errors at any width.
+
+## Note
+The photo card is also 210px at 768–1024px, but at that width it is 720px wide so the text has ample horizontal room and does not crowd. Left as designed.
+
+## Correction recorded
+An earlier reply stated that nothing on the About page was broken and that the three items were by design. That was wrong on all three counts above. What **was** correct: the page matches the approved brand-kit design heading-for-heading, the trust card gutters are symmetric (16px each side), and the five story photos are a crossfade stack that shares one box at every width including desktop — not a mobile collapse.
