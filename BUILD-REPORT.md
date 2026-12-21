@@ -203,3 +203,22 @@ The edit was made by exact string replacement with a guard: it aborted unless ea
 All far above the WCAG AA 4.5:1 threshold. Checked at 1440px and 390px.
 
 **Not a site fault:** screenshots from this session show an Atarim toast reading "Failed to load site details" — the build container blocks `api.atarim.io` and `hh.atarim.io`, so the Atarim plugin cannot reach its API from here. It does not appear for normal visitors.
+
+---
+
+# "More services" cards made clickable (pages 565–569)
+
+The 01–05 cross-link cards at the foot of each service page were built with an **Elementor container-level link** (`settings.link` on the `ppx-mo` container). This Elementor version does not render that: the cards came out as plain `<div class="... e-con ...">` with no anchor anywhere, so none of them was clickable — the arrow implied a link that did not exist.
+
+Fixed by putting real links on the widgets instead, which also keeps the URLs editable in Elementor:
+
+- **Image widget** — `link_to: custom` pointing at the service page, so the photo (which fills the card) is the click target.
+- **Heading widget** — the same URL on the title, so the caption bar and the `→` are clickable too.
+
+A CSS-only stretched-link (`::after` with `inset:0`) was considered and rejected: `.ppx-mo-c` is `position:absolute`, so it is the nearest positioned ancestor and the hit area would have covered only the caption strip, not the card.
+
+CSS added so the links are invisible as links: `.ppx-mo-t a` keeps white, no underline, on hover and visited; `.ppx-mo-img a{display:block;height:100%}`; plus a yellow `:focus-visible` ring for keyboard users.
+
+Verified live on all five pages: 4 cards each, exactly one distinct href per card, **no card links to the page it is on**, title renders `rgb(255,255,255)` with `text-decoration: none`, and clicking a card photo navigates to the right page with the right H1. The section is pixel-unchanged.
+
+**Note on verification:** the installer's own counters reported `card_image_links: 0`, which was a false alarm — the PHP `substr_count` patterns did not match WordPress's stored slash-escaping. The authoritative check was the rendered HTML, which showed all four anchors per card. `roundtrip_ok` was true throughout.
