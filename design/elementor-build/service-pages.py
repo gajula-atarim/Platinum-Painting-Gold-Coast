@@ -71,7 +71,8 @@ def hero(num, eyebrow, h1_html, lead, pill_items, crumb_label, bg_id, side_id):
         background_overlay_background="gradient",
         background_overlay_color="rgba(10,10,10,0.96)", background_overlay_color_stop={"unit": "%", "size": 12, "sizes": []},
         background_overlay_color_b="rgba(20,71,138,0.25)", background_overlay_color_b_stop={"unit": "%", "size": 100, "sizes": []},
-        background_overlay_gradient_type="linear", background_overlay_gradient_angle={"unit": "deg", "size": 100, "sizes": []})
+        background_overlay_gradient_type="linear", background_overlay_gradient_angle={"unit": "deg", "size": 100, "sizes": []},
+        background_overlay_opacity={"unit": "px", "size": 1, "sizes": []})
 
 
 def marquee(words):
@@ -129,7 +130,7 @@ def strip(eyebrow, h2, lead, shots):
         con([heading(eyebrow, "ppx-eyebrow", "p"), heading(h2), text(f"<p>{lead}</p>", "ppx-lead")],
             flex_gap=gap(14), margin=px(0, 0, 40, 0), margin_mobile=px(0, 0, 24, 0)),
         con([con([im(i, "ppx-st-img"), heading(cap, "ppx-st-cap", "p")],
-                 css_classes="ppx-st", flex_gap=gap(0), width=W(19), width_tablet=W(31.5), width_mobile=W(47))
+                 css_classes="ppx-st", flex_gap=gap(0), width=W(18.5), width_tablet=W(31.5), width_mobile=W(47))
              for i, cap in shots],
             flex_direction="row", flex_wrap="wrap", flex_gap=gap(16)),
     ], cls="ppx-glow")

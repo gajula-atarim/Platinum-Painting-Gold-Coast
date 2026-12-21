@@ -48,6 +48,10 @@
 .ppx-ic{background:#fff;border:1px solid #DBE5F3;border-radius:22px;box-shadow:0 10px 26px rgba(20,71,138,.07);transition:transform .2s,box-shadow .2s}
 .ppx-ic:hover{transform:translateY(-3px);box-shadow:0 18px 38px rgba(20,71,138,.14)}
 .ppx-ic-b{width:auto!important;flex:none}
+/* keep the numbered cards as badge + text on one row at every width */
+.ppx-ic{flex-wrap:nowrap}
+.ppx-ic>.e-child{width:auto}
+.ppx-ic>.e-child:last-child{flex:1 1 auto}
 .ppx-ic-n .elementor-heading-title{font-family:Fraunces,serif!important;font-size:15px;color:#6E9BD6;width:36px;height:36px;border-radius:50%;background:#EAF1FB;display:flex;align-items:center;justify-content:center}
 .ppx-ic-t .elementor-heading-title{font-family:Manrope,sans-serif!important;font-size:17px;font-weight:700;letter-spacing:0;color:#0A0A0A}
 .ppx-ic-d p{margin:0;font-size:14.5px;line-height:1.55;color:#4B5666}
