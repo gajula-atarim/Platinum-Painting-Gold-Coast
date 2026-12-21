@@ -157,8 +157,10 @@ body.page-id-565,body.page-id-567,body.page-id-569{overflow-y:visible!important}
   .pp2-cred{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 
   /* 2. Hero crop was 50% 18%, putting Brodie's face directly behind the
-        left-aligned headline. Shift the crop right and up so the face clears it. */
+        left-aligned headline. Shift the crop right and up, AND start the text
+        block lower (72px -> 142px) so his face sits clear above the pills. */
   .pp2-ahero-img img{object-position:72% 8%!important}
+  .pp2-hero .pp2-hero-c{padding-top:142px!important}
 
   /* 3. "Where it's won" photo card was only 210px tall, so the badge, heading and
         body were crammed over the brightest part of the photo. Taller card, and a
