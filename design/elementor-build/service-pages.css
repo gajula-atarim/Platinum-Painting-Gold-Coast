@@ -149,3 +149,20 @@ body.page-id-565,body.page-id-567,body.page-id-569{overflow-y:visible!important}
 
 /* faq column layout on these pages */
 .ppx-page .ppx-faq .elementor-toggle-item{margin-bottom:12px}
+
+/* ===== ABOUT PAGE (pp2) — mobile fixes. Site-wide file, kept here for source order. ===== */
+@media (max-width:767px){
+  /* 1. Credibility strip collapsed to one column (4 stacked = a 586px slab).
+        Tablet already uses 2x2; use the same on mobile -> 354px. */
+  .pp2-cred{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+
+  /* 2. Hero crop was 50% 18%, putting Brodie's face directly behind the
+        left-aligned headline. Shift the crop right and up so the face clears it. */
+  .pp2-ahero-img img{object-position:72% 8%!important}
+
+  /* 3. "Where it's won" photo card was only 210px tall, so the badge, heading and
+        body were crammed over the brightest part of the photo. Taller card, and a
+        scrim that starts higher so the text has something dark to sit on. */
+  .pp2-bt-photo{min-height:300px!important}
+  .pp2-bt-photo::before{background:linear-gradient(180deg,rgba(10,10,10,0) 22%,rgba(10,10,10,.9) 72%)!important}
+}
