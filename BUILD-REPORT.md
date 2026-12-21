@@ -101,7 +101,24 @@ No uploads needed — all 35 photos the designs call for were already in the lib
 
 ## Outstanding / needs the client
 1. **15 FAQ answers are newly written, not from the design.** Each accordion exported with only answer 01; 02–04 were collapsed panels with no copy in the markup. Written in the site's existing voice. **Brodie should review before launch** — several make factual claims (repaint timeframes, deck re-coat intervals, licence and insurance details).
-2. **The Services hub (355) still links to in-page anchors `#s1`–`#s5`, not these pages**, so they are reachable only by direct URL. The kit README flagged this as a client decision. One-line change per card.
-3. Header/footer navigation does not list the service pages.
+2. **The Services hub (355) still links to in-page anchors `#s1`–`#s5`, not these pages.** The kit README flagged this as a client decision. One-line change per card.
+3. ~~Header/footer navigation does not list the service pages.~~ **Fixed** — see Navigation below.
 4. The timber page's recent-work copy says "More before and after shots are coming from the client" — as written in the design.
 5. Site is still **noindex** (staging). Switch on before launch.
+
+
+## Navigation wiring (fixed)
+The Primary Menu and footer were built as **custom links with placeholder `#` hrefs** (menu items 554–563, predating the service pages) and had never been wired up. Every navigation link on the site was dead.
+
+| Area | Was | Now |
+|---|---|---|
+| Header menu, 10 items (About Us, Services + 5 service children, Gallery, Testimonials, Contact Us) | all `#` | real page URLs |
+| Footer Services icon-list (`07a7ce5` in template 76) | 5 items at `#` | real page URLs |
+| Header "Get a Quote" button (template 75) | `/#quote` (homepage anchor) | `/contact-us/#quote`, matching the design's `contact.html` |
+
+Each menu item was checked with `url_to_postid` before writing, so a missing target would have been skipped rather than linked to a 404. Verified afterwards: 0 `#` links remain in header or footer, all 11 targets return HTTP 200, and `id="quote"` exists on the contact page.
+
+### Still open in navigation
+- The **footer has no About / Gallery / Testimonials / Contact Us links** — its columns are Services, Contact (phone/email), Licensed (text) and Follow. The earlier v2 footer had a "Company" column; the v3 footer does not.
+- The footer's **"Recent work" thumbnails all link to `/#work`** (a homepage anchor) rather than `/gallery/`.
+- Leftover pages that should probably be removed: **`/home/` (44)**, the superseded v2 homepage, and **`/sample-page/` (2)**, the WordPress default. Not deleted — needs your say-so.
