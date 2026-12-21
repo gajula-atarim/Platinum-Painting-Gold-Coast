@@ -1,0 +1,89 @@
+<style>
+.pp2-tile img{cursor:zoom-in}
+.pp2-lb{position:fixed;inset:0;z-index:999999;background:rgba(5,10,20,.95);display:none;align-items:center;justify-content:center;padding:clamp(16px,5vw,64px)}
+.pp2-lb.is-open{display:flex}
+.pp2-lb figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:16px;max-width:100%}
+.pp2-lb img{max-width:100%;max-height:80vh;width:auto;height:auto;border-radius:12px;object-fit:contain;box-shadow:0 30px 80px rgba(0,0,0,.6);background:#101722}
+.pp2-lb figcaption{color:#fff;font:600 15px/1.4 Manrope,sans-serif;text-align:center}
+.pp2-lb figcaption span{display:block;margin-top:4px;color:#9FB6D4;font-weight:500;font-size:13px}
+.pp2-lb button{position:absolute;display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;font:400 26px/1 Manrope,sans-serif;cursor:pointer;transition:background .2s}
+.pp2-lb button:hover,.pp2-lb button:focus-visible{background:rgba(255,255,255,.26);outline:none}
+.pp2-lb-x{top:20px;right:20px}
+.pp2-lb-p{left:20px;top:50%;transform:translateY(-50%)}
+.pp2-lb-n{right:20px;top:50%;transform:translateY(-50%)}
+.pp2-lb-i{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.7);font:600 13px Manrope,sans-serif;letter-spacing:.08em}
+@media (max-width:600px){
+  .pp2-lb{padding:12px}
+  .pp2-lb button{width:42px;height:42px;font-size:21px}
+  .pp2-lb-p{left:8px}.pp2-lb-n{right:8px}.pp2-lb-x{top:10px;right:10px}
+  .pp2-lb img{max-height:68vh}
+}
+@media (prefers-reduced-motion:reduce){.pp2-lb button{transition:none}}
+</style>
+<div class="pp2-lb" role="dialog" aria-modal="true" aria-label="Gallery photo">
+  <button type="button" class="pp2-lb-x" aria-label="Close gallery">&times;</button>
+  <button type="button" class="pp2-lb-p" aria-label="Previous photo">&#8249;</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button type="button" class="pp2-lb-n" aria-label="Next photo">&#8250;</button>
+  <p class="pp2-lb-i" aria-live="polite"></p>
+</div>
+<script>
+(function(){
+  var lb=document.querySelector('.pp2-lb');
+  if(!lb||lb.dataset.on)return; lb.dataset.on=1;
+  var img=lb.querySelector('img'), cap=lb.querySelector('figcaption'), idx=lb.querySelector('.pp2-lb-i');
+  var cur=0, lastFocus=null;
+  function fullSize(s){ return s.replace(/-\d+x\d+(?=\.(?:jpe?g|png|webp)(?:\.webp)?(?:[?#].*)?$)/i,''); }
+  function tiles(){
+    return [].slice.call(document.querySelectorAll('.pp2-tile')).filter(function(t){
+      return !t.classList.contains('pp2-hide') && t.querySelector('img');
+    });
+  }
+  function show(i){
+    var t=tiles(); if(!t.length) return;
+    cur=(i+t.length)%t.length;
+    var im=t[cur].querySelector('img');
+    var shown=im.currentSrc||im.src, big=fullSize(shown);
+    img.onerror=function(){ img.onerror=null; img.src=shown; };
+    img.src=big; img.alt=im.alt||'';
+    var c=t[cur].querySelector('.pp2-tcap');
+    cap.innerHTML = c ? c.innerHTML : (im.alt||'');
+    idx.textContent=(cur+1)+' / '+t.length;
+  }
+  function open(i){
+    lastFocus=document.activeElement;
+    show(i); lb.classList.add('is-open');
+    document.documentElement.style.overflow='hidden';
+    lb.querySelector('.pp2-lb-x').focus();
+  }
+  function close(){
+    lb.classList.remove('is-open'); img.removeAttribute('src');
+    document.documentElement.style.overflow='';
+    if(lastFocus&&lastFocus.focus)lastFocus.focus();
+  }
+  document.addEventListener('click',function(e){
+    if(!e.target||!e.target.closest)return;
+    var im=e.target.closest('.pp2-tile img'); if(!im)return;
+    e.preventDefault();
+    var i=tiles().indexOf(im.closest('.pp2-tile'));
+    if(i>-1) open(i);
+  });
+  lb.querySelector('.pp2-lb-x').addEventListener('click',close);
+  lb.querySelector('.pp2-lb-p').addEventListener('click',function(){show(cur-1)});
+  lb.querySelector('.pp2-lb-n').addEventListener('click',function(){show(cur+1)});
+  lb.addEventListener('click',function(e){ if(e.target===lb||e.target.tagName==='FIGURE') close(); });
+  document.addEventListener('keydown',function(e){
+    if(!lb.classList.contains('is-open'))return;
+    if(e.key==='Escape'){close();}
+    else if(e.key==='ArrowLeft'){show(cur-1);}
+    else if(e.key==='ArrowRight'){show(cur+1);}
+  });
+  [].forEach.call(document.querySelectorAll('.pp2-tile img'),function(im){
+    im.setAttribute('tabindex','0'); im.setAttribute('role','button');
+    if(im.alt) im.setAttribute('aria-label','Open photo: '+im.alt);
+    im.addEventListener('keydown',function(e){
+      if(e.key==='Enter'||e.key===' '){ e.preventDefault(); im.click(); }
+    });
+  });
+})();
+</script>
